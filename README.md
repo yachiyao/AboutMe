@@ -6,10 +6,11 @@
 
 ## 📱 專案亮點 (Highlights)
 
-- **Mobile-First 響應式架構**：首頁採用手機優先體驗設計，整合底部導航欄、工作經歷、分類標籤、深淺色模式切換與快捷數據看板。
-- **緯育個人專題《揪一下 Squad Up》**：線上即時聚會協調平台（[https://squad-up-tw.vercel.app/](https://squad-up-tw.vercel.app/)），支援免註冊開房、行事曆熱度圖、候選地點投票與日曆匯出。
-- **純前端即開即用 (Zero-Config)**：課堂作品均為純原生前端設計（HTML5 / Tailwind CSS / Vanilla JS），無須額外建置後端即可直接運行。
-- **高隱私與安全演算法**：包含多款在地端瀏覽器運算之個資脫敏（PII 去識別化）工具，資料 100% 不上傳伺服器。
+- **整合式個人主頁入口**：進入根目錄 `index.html` 即直接呈現完整「關於我」主頁，整合樹狀工作經歷時間軸、重點代表作、專業核心職能、常見問題、背景音樂切換與線上聯絡表單。
+- **個人專題與獨立開發專區**：獨立展示緯育個人專題《揪一下 | 線上即時聚會協調》（[https://squad-up-tw.vercel.app/](https://squad-up-tw.vercel.app/)）與個人開發像素風彈珠台 Boss 戰小遊戲《星落彈珠團》（[https://yachiyao.github.io/StarFlipper/](https://yachiyao.github.io/StarFlipper/)）。
+- **精選課堂網頁作品目錄**：收錄 9 款純前端課堂網頁實作（HTML5 / Tailwind CSS / Vanilla JS），支援分類篩選與預設摺疊／展開瀏覽，免建置即開即用。
+- **完整參與作品與專案庫**：收錄遊戲開發、遊戲營運／社群與日本動畫背景美術共 36 項參與紀錄，支援關鍵字搜尋、分類篩選與摺疊／展開瀏覽。
+- **高隱私與安全演算法**：包含純瀏覽器端運算之《企業資料去識別化》工具，資料 100% 不上傳伺服器。
 
 ---
 
@@ -17,9 +18,9 @@
 
 ```text
 PORTFOLIO/
-├── index.html                  # 作品集首頁（手機優先響應式入口）
-├── README.md                   # 專案說明文件
-├── audio/                      # 音樂生成與創作作品
+├── index.html                  # 整合式個人主頁與作品集入口
+├── README.md                   # 專案說明與版本紀錄文件
+├── audio/                      # 音訊素材檔案
 │   └── 進修課堂中的音樂生成/
 │       ├── Mechanical Overture.mp3
 │       ├── Relax in forest BGM.mp3
@@ -36,9 +37,9 @@ PORTFOLIO/
 │   ├── 我的作品集網站架構與技術解析.png
 │   └── 鄧棋耀跨領域職涯歷程.png
 └── web/
-    ├── about me/               # 完整個人介紹專頁 (About Me)
+    ├── about me/               # 舊版個人介紹路徑（自動導向根目錄 index.html）
     │   └── index.html
-    └── tibame/                 # 緯育職訓課堂實作作品 (13 款網頁專案)
+    └── tibame/                 # 緯育職訓課堂實作檔案（首頁精選收錄 9 款展示）
         ├── blood-pressure-tracker.html                     # 血壓健康紀錄管家 (Chart.js / LocalStorage)
         ├── water-tracker.html                              # 每日喝水日記與統計 (CSS Animation / Web Storage)
         ├── boss-yang-beverage-shop.html                    # 楊老大飲料線上點餐 (Google Apps Script / LINE URL Scheme)
@@ -46,12 +47,12 @@ PORTFOLIO/
         ├── public-cashflow-observatory.html                # MOPS 現金流分析室 (SVG Engine / FileReader API)
         ├── taiwan-weekly-weather-forecast-gemini-pro.html  # 全台一週天氣預報 (Open-Meteo REST API)
         ├── enterprise-data-deidentification-claude.html    # 企業資料去識別化工具 (RegExp Engine)
-        ├── enterprise-data-deidentification-gemini-flash.html # 企業資料去識別化 (SheetJS / 多工作表 Excel)
-        ├── local-pii-pseudonymization-gemini.html          # 本地端個資假名化工具 (SheetJS / Lucide Icons)
-        ├── pii-pseudonymization-claude-sonnet.html         # 個資假名化工具 (臺灣個資規格校驗)
+        ├── enterprise-data-deidentification-gemini-flash.html # 企業資料去識別化（多工作表 Excel 備存）
+        ├── local-pii-pseudonymization-gemini.html          # 本地端個資假名化工具（備存）
+        ├── pii-pseudonymization-claude-sonnet.html         # 個資假名化工具（備存）
         ├── tarot-divination-gpt-plus.html                  # 月隱塔羅 (Tarot API / 78 張牌義庫)
         ├── tarot-divination-gemini.html                    # 星語萌寵可愛星座運勢 (Free Horoscope API)
-        └── tarot-divination-claude-free.html               # 塔羅牌占卜 (CSS 3D Transform / 牌陣解讀)
+        └── tarot-divination-claude-free.html               # 塔羅牌占卜（備存）
 ```
 
 ---
@@ -61,16 +62,17 @@ PORTFOLIO/
 | 分類 | 技術 / API | 應用說明 |
 | :--- | :--- | :--- |
 | **前端框架與樣式** | Tailwind CSS, FontAwesome, Lucide Icons | 現代化響應式 UI、卡片式佈局與深淺色主題 |
-| **圖表與可視化** | Chart.js, 原生 SVG 向量引擎 | 血壓趨勢折線圖、財務現金流瀑布圖與結構對比長條圖 |
+| **圖表與遊戲引擎** | Chart.js, 原生 SVG 向量引擎, HTML5 Canvas | 血壓趨勢圖、現金流瀑布圖與像素風彈珠台 120Hz 物理遊戲 |
 | **第三方開放 API** | Open-Meteo API, Tarot API, Free Horoscope API | 即時氣象觀測、78 張塔羅牌庫抽取、每週星座運勢資料串接 |
-| **自動化與雲端** | Google Apps Script, Google Sheets CSV, LINE URL Scheme | 飲料線上訂單轉發、試算表即時名冊同步、LINE 訊息轉送 |
-| **資料處理與隱私** | SheetJS (xlsx), HTML5 File API, RegExp Engine | 多工作表 Excel/CSV 本地解析匯出、企業機密欄位掩碼假名化 |
+| **自動化與雲端** | Google Apps Script, Google Sheets CSV, LINE URL Scheme | 飲料線上訂單轉發、試算表即時名冊同步、LINE 訊息轉送與聯絡表單 |
+| **資料處理與隱私** | HTML5 File API, RegExp Engine, Web Audio API | 報表解析、企業機密欄位掩碼去識別化與遊戲合成音效 |
 
 ---
 
 ## 🌐 線上展示與社群連結 (Links)
 
-- **線上專題**：[揪一下 Squad Up](https://squad-up-tw.vercel.app/) — 緯育受訓個人專題（線上即時聚會協調平台）
+- **個人專題**：[揪一下 | 線上即時聚會協調](https://squad-up-tw.vercel.app/) — 緯育受訓個人專題（線上即時聚會協調平台）
+- **獨立開發遊戲**：[星落彈珠團 (Starfall Pinball)](https://yachiyao.github.io/StarFlipper/) — 純前端像素奇幻風格彈珠台 Boss 戰網頁遊戲
 - **LinkedIn**：[https://www.linkedin.com/in/cassellteng](https://www.linkedin.com/in/cassellteng)
 - **Behance**：[https://www.behance.net/cassellteng](https://www.behance.net/cassellteng)
 
@@ -80,3 +82,11 @@ PORTFOLIO/
 
 本專案所有程式碼、美術圖素與文字內容均為作者鄧棋耀（Cassell Teng）所有。
 專案內容僅供個人求職展示與技術交流使用。
+
+---
+
+## 版本紀錄 (Changelog)
+
+### v0.1.0 (2026-11-30)
+- **新增**：將原「關於我的全頁」整合至網站首頁，並獨立設立「個人專題與獨立開發」區塊，收錄《揪一下 | 線上即時聚會協調》與像素風網頁小遊戲《星落彈珠團》。
+- **調整**：將【作品目錄】與可搜尋／摺疊展開的【完整參與作品與專案庫】整合進首頁主版面；精簡作品目錄為 9 款課堂實作作品並移除 AI 模型括弧備註，同步移除【音樂生成創作】區塊及將舊版個人頁導向首頁。
