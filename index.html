@@ -136,21 +136,21 @@
       </a>
 
       <!-- 桌面端選單 -->
-      <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5">
-        <a href="#about" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">關於我</a>
-        <a href="#experience" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">工作經歷</a>
-        <a href="#personal-projects" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">個人專題</a>
-        <a href="#projects" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">作品目錄</a>
-        <a href="#milestones" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">重點代表作</a>
-        <a href="#works" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">參與作品庫</a>
-        <a href="#skills" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">專業核心職能</a>
-        <a href="#faq" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">常見問題</a>
+      <nav class="hidden lg:flex items-center gap-3 xl:gap-4">
+        <a href="#about" data-i18n="nav.about" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">關於我</a>
+        <a href="#experience" data-i18n="nav.experience" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">工作經歷</a>
+        <a href="#personal-projects" data-i18n="nav.personal" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">個人專題</a>
+        <a href="#projects" data-i18n="nav.projects" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">作品目錄</a>
+        <a href="#milestones" data-i18n="nav.milestones" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">重點代表作</a>
+        <a href="#works" data-i18n="nav.works" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">參與作品庫</a>
+        <a href="#skills" data-i18n="nav.skills" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">專業核心職能</a>
+        <a href="#faq" data-i18n="nav.faq" class="text-[13px] xl:text-sm font-medium whitespace-nowrap hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">常見問題</a>
       </nav>
 
       <!-- 右側按鈕群 -->
-      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <!-- BGM 開關按鈕 -->
-        <button id="bgm-toggle-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all" title="播放/暫停背景音樂">
+        <button id="bgm-toggle-btn" data-i18n-title="header.bgmTitle" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all" title="播放/暫停背景音樂">
           <i id="bgm-icon" class="fa-solid fa-music"></i>
           <span id="bgm-label" class="hidden sm:inline">BGM</span>
           <div id="bgm-wave" class="hidden items-end gap-0.5 h-3">
@@ -160,19 +160,38 @@
           </div>
         </button>
 
+        <!-- 語系切換下拉選單 -->
+        <div id="lang-dropdown" class="relative">
+          <button id="lang-toggle" type="button" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all" title="切換語言 / 言語切替" aria-label="切換語言 / 言語切替">
+            <i class="fa-solid fa-globe text-indigo-500 dark:text-indigo-400"></i>
+            <span id="lang-label" class="font-semibold">繁體中文</span>
+            <i id="lang-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200"></i>
+          </button>
+          <div id="lang-menu" role="menu" class="hidden absolute right-0 mt-2 w-36 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl py-1.5 z-50">
+            <button type="button" role="menuitem" onclick="selectLanguage('zh')" data-lang-option="zh" class="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center justify-between text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <span>繁體中文</span>
+              <i class="fa-solid fa-check text-indigo-500 text-[11px] lang-check"></i>
+            </button>
+            <button type="button" role="menuitem" onclick="selectLanguage('ja')" data-lang-option="ja" class="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center justify-between text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              <span>日本語</span>
+              <i class="fa-solid fa-check text-indigo-500 text-[11px] lang-check hidden"></i>
+            </button>
+          </div>
+        </div>
+
         <!-- 深淺色切換按鈕 -->
-        <button id="theme-toggle" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all" title="切換深淺模式" aria-label="切換深淺模式">
+        <button id="theme-toggle" data-i18n-title="header.themeTitle" data-i18n-aria="header.themeTitle" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all" title="切換深淺模式" aria-label="切換深淺模式">
           <i id="theme-icon" class="fa-solid fa-moon"></i>
         </button>
 
         <!-- 跟我聯絡按鈕 -->
-        <button onclick="openContactModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-500/20 active:scale-95 transition-all">
+        <button onclick="openContactModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-500/20 active:scale-95 transition-all">
           <i class="fa-solid fa-envelope"></i>
-          <span>跟我聯絡</span>
+          <span data-i18n="header.contact">跟我聯絡</span>
         </button>
 
         <!-- 行動裝置漢堡鈕 -->
-        <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300" aria-label="開啟選單">
+        <button id="mobile-menu-btn" data-i18n-aria="header.menuAria" class="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300" aria-label="開啟選單">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -181,16 +200,16 @@
     <!-- 行動裝置下拉選單 -->
     <div id="mobile-menu" class="hidden lg:hidden px-4 pt-2 pb-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-all">
       <div class="flex flex-col gap-3 py-2">
-        <a href="#about" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">關於我</a>
-        <a href="#experience" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">工作經歷</a>
-        <a href="#personal-projects" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">個人專題</a>
-        <a href="#projects" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">作品目錄</a>
-        <a href="#milestones" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">重點代表作</a>
-        <a href="#works" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">參與作品庫</a>
-        <a href="#skills" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">專業核心職能</a>
-        <a href="#faq" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">常見問題</a>
+        <a href="#about" data-i18n="nav.about" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">關於我</a>
+        <a href="#experience" data-i18n="nav.experience" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">工作經歷</a>
+        <a href="#personal-projects" data-i18n="nav.personal" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">個人專題</a>
+        <a href="#projects" data-i18n="nav.projects" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">作品目錄</a>
+        <a href="#milestones" data-i18n="nav.milestones" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">重點代表作</a>
+        <a href="#works" data-i18n="nav.works" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">參與作品庫</a>
+        <a href="#skills" data-i18n="nav.skills" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">專業核心職能</a>
+        <a href="#faq" data-i18n="nav.faq" class="mobile-nav-link py-2 text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">常見問題</a>
         <button onclick="openContactModal()" class="w-full mt-2 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center gap-2 shadow-md">
-          <i class="fa-solid fa-envelope"></i> 跟我聯絡 (線上表單)
+          <i class="fa-solid fa-envelope"></i> <span data-i18n="header.mobileContact">跟我聯絡 (線上表單)</span>
         </button>
       </div>
     </div>
@@ -210,48 +229,48 @@
           </div>
           <div class="text-center mt-6">
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">鄧棋耀 <span class="text-lg font-medium text-slate-500 dark:text-slate-400">(Cassell)</span></h1>
-            <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-1">跨領域動漫遊戲專案經理・AI 專案管理</p>
+            <p data-i18n-html="hero.role" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-1.5 leading-relaxed">跨領域動漫遊戲專案經理・AI 專案管理</p>
           </div>
         </div>
 
         <!-- 履歷文案與按鈕 -->
         <div class="w-full lg:w-7/12 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
-            <i class="fa-solid fa-gamepad"></i> 10+ 年台日動漫與遊戲跨界歷練
+            <i class="fa-solid fa-gamepad"></i> <span data-i18n="hero.badge">10+ 年台日動漫與遊戲跨界歷練</span>
           </div>
 
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900 dark:text-white">
+          <h2 data-i18n-html="hero.headline" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-900 dark:text-white">
             從日本動畫美術、跨國遊戲研發，到 <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-violet-500">AI 專案推進</span>
           </h2>
 
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p data-i18n-html="hero.p1" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             從日本動畫背景美術，到遊戲企劃、跨國專案管理與 IP 授權，我花了十多年在動漫與遊戲產業累積跨領域能力：<strong>日文商務溝通、美術繪圖、規格設計、Unity 遊戲開發與專案推進</strong>。赴日出差洽商經驗豐富，曾參與東京電玩展（TGS）及上海 CJ 展等國際展會。
           </p>
 
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p data-i18n="hero.p2" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             最難忘的工作經驗是擔任 PSVita 版《出包王女-真實公主》的專案經理：負責與日本製作人對接、規格書日語翻譯及開發時程規劃，從初期 Prototype 試作到順利 Master up 全程推進。
           </p>
 
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p data-i18n-html="hero.p3" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             現在，我正在職訓機構加強學習 <strong>AI 專案管理</strong>，希望把十餘年打磨出的跨領域溝通與專案把控經驗帶進 IT 與 AI 產業。如果你的團隊需要能<strong>連結技術、溝通與執行</strong>的人，歡迎隨時與我聯繫交流！
           </p>
 
           <!-- 三大統一高質感按鈕群 -->
-          <div class="pt-2 flex flex-wrap gap-4 items-center">
+          <div class="pt-2 flex flex-wrap gap-3 sm:gap-3.5 items-center">
             <!-- 跟我聯絡按鈕 -->
-            <button onclick="openContactModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
-              <i class="fa-solid fa-paper-plane text-sm"></i> 線上表單聯絡我
+            <button onclick="openContactModal()" class="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-xl font-bold whitespace-nowrap text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 active:scale-95 transition-all">
+              <i class="fa-solid fa-paper-plane text-sm"></i> <span data-i18n="hero.ctaContact">線上表單聯絡我</span>
             </button>
 
             <!-- Behance 按鈕 (品牌深藍實心背景) -->
-            <a href="https://www.behance.net/cassellteng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-white bg-[#0057ff] hover:bg-[#0047d4] shadow-lg shadow-blue-500/25 active:scale-95 transition-all group">
+            <a href="https://www.behance.net/cassellteng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-xl font-bold whitespace-nowrap text-white bg-[#0057ff] hover:bg-[#0047d4] shadow-lg shadow-blue-500/25 active:scale-95 transition-all group">
               <i class="fa-brands fa-behance text-lg"></i>
-              <span>瀏覽 Behance 作品集</span>
+              <span data-i18n="hero.ctaBehance">瀏覽 Behance 作品集</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-200 group-hover:translate-x-0.5 transition-transform"></i>
             </a>
 
             <!-- LinkedIn 按鈕 (品牌標準色實心方塊按鈕) -->
-            <a href="https://www.linkedin.com/in/cassellteng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-white bg-[#0a66c2] hover:bg-[#084e96] shadow-lg shadow-sky-600/25 active:scale-95 transition-all group">
+            <a href="https://www.linkedin.com/in/cassellteng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-xl font-bold whitespace-nowrap text-white bg-[#0a66c2] hover:bg-[#084e96] shadow-lg shadow-sky-600/25 active:scale-95 transition-all group">
               <i class="fa-brands fa-linkedin text-lg"></i>
               <span>LinkedIn</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-xs text-sky-200 group-hover:translate-x-0.5 transition-transform"></i>
@@ -269,10 +288,10 @@
       <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Career History</h2>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">工作經歷</h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">跨台日動漫、遊戲與科技產業任職經歷。</p>
+          <h3 data-i18n="exp.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">工作經歷</h3>
+          <p data-i18n="exp.subtitle" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">跨台日動漫、遊戲與科技產業任職經歷。</p>
         </div>
-        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">由近至遠 ｜ 2026-06 ← 2009-08</span>
+        <span data-i18n="exp.range" class="text-xs text-slate-500 dark:text-slate-400 font-medium">由近至遠 ｜ 2026-06 ← 2009-08</span>
       </div>
 
       <div class="relative py-2">
@@ -287,7 +306,7 @@
                 <span class="hidden md:block absolute top-1/2 -right-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between md:justify-end gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">IP授權專員</span>
+                  <span data-i18n="exp.role1" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">IP授權專員</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2025-08 ~ 2026-06</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white md:text-right leading-snug">睿誼國際股份有限公司<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(Vision Toys Co., Ltd.)</span></h4>
@@ -309,7 +328,7 @@
                 <span class="hidden md:block absolute top-1/2 -left-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">遊戲設計師</span>
+                  <span data-i18n="exp.role2" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">遊戲設計師</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2022-03 ~ 2025-05</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">酷樂石軟體股份有限公司<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(7QUARK, LTD.)</span></h4>
@@ -325,7 +344,7 @@
                 <span class="hidden md:block absolute top-1/2 -right-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between md:justify-end gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">商務專員</span>
+                  <span data-i18n="exp.role3" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">商務專員</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2019-05 ~ 2022-02</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white md:text-right leading-snug">伽瑪移動數位股份有限公司<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(Gamamobi Taiwan Co., Ltd.)</span></h4>
@@ -347,7 +366,7 @@
                 <span class="hidden md:block absolute top-1/2 -left-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">產品副理</span>
+                  <span data-i18n="exp.role4" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">產品副理</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2017-01 ~ 2018-11</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">台灣玩藝股份有限公司<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(NHN TAIWAN CORPORATION)</span></h4>
@@ -363,7 +382,7 @@
                 <span class="hidden md:block absolute top-1/2 -right-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between md:justify-end gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">版權專員</span>
+                  <span data-i18n="exp.role5" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">版權專員</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2016-04 ~ 2016-11</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white md:text-right leading-snug">木棉花國際股份有限公司<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(Muse Communication Co., Ltd.)</span></h4>
@@ -385,7 +404,7 @@
                 <span class="hidden md:block absolute top-1/2 -left-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">專案經理</span>
+                  <span data-i18n="exp.role6" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">專案經理</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2015-03 ~ 2016-04</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">优億數位科技股份有限公司<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(YOOE Digitech Co., Ltd.)</span></h4>
@@ -401,7 +420,7 @@
                 <span class="hidden md:block absolute top-1/2 -right-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between md:justify-end gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">美術設計</span>
+                  <span data-i18n="exp.role7" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">美術設計</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2014-07 ~ 2014-10</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white md:text-right leading-snug">グリー株式会社<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(GREE, Inc.)</span></h4>
@@ -423,7 +442,7 @@
                 <span class="hidden md:block absolute top-1/2 -left-8 w-8 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-indigo-400/70 dark:bg-indigo-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">背景美術</span>
+                  <span data-i18n="exp.role8" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">背景美術</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2013-02 ~ 2014-05</span>
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">有限会社スタジオちゅーりっぷ<span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">(STUDIO TULIP)</span></h4>
@@ -439,16 +458,70 @@
                 <span class="hidden md:block absolute top-1/2 -right-8 w-8 h-0.5 bg-slate-400/70 dark:bg-slate-600/70 -translate-y-1/2"></span>
                 <span class="md:hidden absolute top-1/2 -left-6 w-6 h-0.5 bg-slate-400/70 dark:bg-slate-600/70 -translate-y-1/2"></span>
                 <div class="flex items-center justify-between md:justify-end gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">教授助理（兼職）</span>
+                  <span data-i18n="exp.role9" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">教授助理（兼職）</span>
                   <span class="md:hidden text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">2009-08 ~ 2011-02</span>
                 </div>
-                <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white md:text-right leading-snug">台大醫院</h4>
+                <h4 data-i18n="exp.company9" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white md:text-right leading-snug">台大醫院</h4>
               </div>
             </div>
             <div class="hidden md:flex md:pl-8 items-center">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 tabular-nums">2009-08 ~ 2011-02</span>
             </div>
             <span class="absolute left-3.5 md:left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-500 border-2 border-white dark:border-slate-900"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 學歷區塊 -->
+      <div id="education" class="scroll-mt-24 mt-14 pt-12 border-t border-slate-200 dark:border-slate-800">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Education</h2>
+            <h3 data-i18n="edu.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">學歷</h3>
+          </div>
+          <span data-i18n="edu.range" class="text-xs text-slate-500 dark:text-slate-400 font-medium">由近至遠 ｜ 2013-03 ← 1999-09</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- 1 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 tabular-nums">2011-04 ~ 2013-03</span>
+            </div>
+            <div>
+              <h4 data-i18n="edu.school1" class="text-base font-bold text-slate-900 dark:text-white leading-snug">日本工學院專門學校</h4>
+              <p data-i18n="edu.major1" class="text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-1">漫畫動畫科</p>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 tabular-nums">2002-09 ~ 2007-06</span>
+            </div>
+            <div>
+              <h4 data-i18n="edu.school2" class="text-base font-bold text-slate-900 dark:text-white leading-snug">義守大學</h4>
+              <p data-i18n="edu.major2" class="text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-1">應用日語學系</p>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center text-sm shrink-0">
+                <i class="fa-solid fa-school"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 tabular-nums">1999-09 ~ 2002-06</span>
+            </div>
+            <div>
+              <h4 data-i18n="edu.school3" class="text-base font-bold text-slate-900 dark:text-white leading-snug">復興高中</h4>
+            </div>
           </div>
         </div>
       </div>
@@ -460,8 +533,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-8">
         <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Personal Projects</h2>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">個人專題與獨立開發</h3>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
+        <h3 data-i18n="personal.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">個人專題與獨立開發</h3>
+        <p data-i18n="personal.subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
           獨立規劃與實作之完整線上應用與原創網頁遊戲，展現從需求設計、互動架構到實際上線的實戰成果。
         </p>
       </div>
@@ -471,8 +544,8 @@
         <article class="card-hover flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-amber-300/80 dark:border-amber-700/60 shadow-sm ring-1 ring-amber-400/20 overflow-hidden">
           <div class="h-32 bg-gradient-to-br from-amber-700 via-orange-700 to-stone-800 p-5 sm:p-6 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-white/25 backdrop-blur-sm mb-1.5">緯育個人專題</span>
-              <h4 class="text-lg sm:text-xl font-black leading-tight">揪一下 | 線上即時聚會協調</h4>
+              <span data-i18n="personal.p1.badge" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-white/25 backdrop-blur-sm mb-1.5">緯育個人專題</span>
+              <h4 data-i18n="personal.p1.title" class="text-lg sm:text-xl font-black leading-tight">揪一下 | 線上即時聚會協調</h4>
             </div>
             <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner shrink-0">
               <i class="fa-solid fa-calendar-check"></i>
@@ -480,23 +553,23 @@
           </div>
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              <p data-i18n="personal.p1.desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 緯育受訓期間打造之線上即時聚會協調平台，免註冊即可快速開房，支援 2 個月行事曆熱度圖、自訂時段、候選地點投票、短網址與 QR Code 分享，定案後可一鍵加入 Google 日曆或匯出 .ics。
               </p>
               <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
                 <div class="flex items-start gap-2 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[11px] text-amber-600 dark:text-amber-400"></i> 整合功能：</span>
-                  <span class="text-slate-600 dark:text-slate-300">Google 登入與雲端同步、Google 日曆 / .ics 匯出、Google 地圖、QR Code、繁/英/日三語切換</span>
+                  <span data-i18n-html="personal.p1.featLabel" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[11px] text-amber-600 dark:text-amber-400"></i> 整合功能：</span>
+                  <span data-i18n="personal.p1.featVal" class="text-slate-600 dark:text-slate-300">Google 登入與雲端同步、Google 日曆 / .ics 匯出、Google 地圖、QR Code、繁/英/日三語切換</span>
                 </div>
                 <div class="flex items-start gap-2 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[11px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">朋友聚餐約時間、社團活動投票協調、團隊會議排程</span>
+                  <span data-i18n-html="label.useCaseLg" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[11px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="personal.p1.useVal" class="text-slate-600 dark:text-slate-300">朋友聚餐約時間、社團活動投票協調、團隊會議排程</span>
                 </div>
               </div>
             </div>
             <div class="pt-5 mt-3">
               <a href="https://squad-up-tw.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-700 transition-colors shadow-sm active:scale-98">
-                <span>前往專題網站</span>
+                <span data-i18n="personal.p1.cta">前往專題網站</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
               </a>
             </div>
@@ -507,8 +580,8 @@
         <article class="card-hover flex flex-col bg-white dark:bg-slate-900 rounded-3xl border border-indigo-300/80 dark:border-indigo-700/60 shadow-sm ring-1 ring-indigo-400/20 overflow-hidden">
           <div class="h-32 bg-gradient-to-br from-indigo-900 via-purple-800 to-slate-950 p-5 sm:p-6 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1.5">個人開發小遊戲</span>
-              <h4 class="text-lg sm:text-xl font-black leading-tight">星落彈珠團</h4>
+              <span data-i18n="personal.p2.badge" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1.5">個人開發小遊戲</span>
+              <h4 data-i18n="personal.p2.title" class="text-lg sm:text-xl font-black leading-tight">星落彈珠團</h4>
             </div>
             <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner shrink-0">
               <i class="fa-solid fa-wand-sparkles"></i>
@@ -516,23 +589,23 @@
           </div>
           <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              <p data-i18n="personal.p2.desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 純前端打造之像素奇幻風格彈珠台 Boss 戰網頁遊戲（Starfall Pinball）。玩家操控三位冒險者彈珠（艾茵、露米、芙菈），透過左右彈板操作與小隊技能連攜，依序挑戰星眠森林、霜晶遺跡與燼月火山三道關卡守衛。
               </p>
               <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
                 <div class="flex items-start gap-2 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-code text-[11px] text-indigo-500"></i> 技術實作：</span>
-                  <span class="text-slate-600 dark:text-slate-300">HTML5 Canvas 像素繪圖、120Hz 物理碰撞引擎、Web Audio 合成音效、LocalStorage 最高分紀錄</span>
+                  <span data-i18n-html="personal.p2.techLabel" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-code text-[11px] text-indigo-500"></i> 技術實作：</span>
+                  <span data-i18n="personal.p2.techVal" class="text-slate-600 dark:text-slate-300">HTML5 Canvas 像素繪圖、120Hz 物理碰撞引擎、Web Audio 合成音效、LocalStorage 最高分紀錄</span>
                 </div>
                 <div class="flex items-start gap-2 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-gamepad text-[11px] text-emerald-500"></i> 操作支援：</span>
-                  <span class="text-slate-600 dark:text-slate-300">桌機鍵盤（F / J 彈板與 1 / 2 / 3 技能）及手機觸控雙側操作</span>
+                  <span data-i18n-html="personal.p2.ctrlLabel" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-gamepad text-[11px] text-emerald-500"></i> 操作支援：</span>
+                  <span data-i18n="personal.p2.ctrlVal" class="text-slate-600 dark:text-slate-300">桌機鍵盤（F / J 彈板與 1 / 2 / 3 技能）及手機觸控雙側操作</span>
                 </div>
               </div>
             </div>
             <div class="pt-5 mt-3">
               <a href="https://yachiyao.github.io/StarFlipper/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-indigo-600 hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>前往遊玩遊戲</span>
+                <span data-i18n="personal.p2.cta">前往遊玩遊戲</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
               </a>
             </div>
@@ -548,22 +621,22 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
         <div>
           <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Web Projects</h2>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">作品目錄</h3>
-          <p class="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-semibold mt-2">
+          <h3 data-i18n="proj.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">作品目錄</h3>
+          <p data-i18n="proj.tag" class="text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-semibold mt-2">
             緯育職訓課堂實作
           </p>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+          <p data-i18n="proj.subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
             共收錄 9 款課堂網頁作品，每款皆具備獨立互動體驗與完整功能
           </p>
         </div>
 
         <!-- 標籤快速篩選 (手機可橫向滑動) -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-          <button onclick="filterCategory('all')" class="cat-btn active whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all" data-cat="all">全部 (9)</button>
-          <button onclick="filterCategory('security')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="security">資安與去識別化</button>
-          <button onclick="filterCategory('health')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="health">健康與生活</button>
-          <button onclick="filterCategory('finance')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="finance">金融與即時天氣</button>
-          <button onclick="filterCategory('divination')" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="divination">占卜與互動娛樂</button>
+          <button onclick="filterCategory('all')" data-i18n="proj.catAll" class="cat-btn active whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all" data-cat="all">全部 (9)</button>
+          <button onclick="filterCategory('security')" data-i18n="proj.catSecurity" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="security">資安與去識別化</button>
+          <button onclick="filterCategory('health')" data-i18n="proj.catHealth" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="health">健康與生活</button>
+          <button onclick="filterCategory('finance')" data-i18n="proj.catFinance" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="finance">金融與即時天氣</button>
+          <button onclick="filterCategory('divination')" data-i18n="proj.catDivination" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="divination">占卜與互動娛樂</button>
         </div>
       </div>
 
@@ -574,8 +647,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="health">
           <div class="h-28 bg-gradient-to-br from-rose-500 via-red-500 to-pink-600 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">健康管理</span>
-              <h4 class="text-base font-extrabold leading-tight">血壓健康紀錄管家</h4>
+              <span data-i18n="proj.c1.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">健康管理</span>
+              <h4 data-i18n="proj.c1.title" class="text-base font-extrabold leading-tight">血壓健康紀錄管家</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-heart-pulse"></i>
@@ -583,23 +656,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c1.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 提供每日收縮壓、舒張壓與脈搏記錄，支援即時趨勢圖表可視化，並依據標準健康指標自動標記血壓區間，輔助日常自主生理量測與病歷追蹤。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">Chart.js、HTML5 LocalStorage API</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">居家長照、慢性病自主血壓追蹤、就診前數值整理</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c1.use" class="text-slate-600 dark:text-slate-300">居家長照、慢性病自主血壓追蹤、就診前數值整理</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/blood-pressure-tracker.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -610,8 +683,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="health">
           <div class="h-28 bg-gradient-to-br from-cyan-500 via-sky-500 to-blue-600 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">日常習慣</span>
-              <h4 class="text-base font-extrabold leading-tight">每日喝水日記與統計</h4>
+              <span data-i18n="proj.c2.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">日常習慣</span>
+              <h4 data-i18n="proj.c2.title" class="text-base font-extrabold leading-tight">每日喝水日記與統計</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-glass-water"></i>
@@ -619,23 +692,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c2.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 採用流暢動態水波動畫視覺呈現，可自訂每日飲水目標與快捷紀錄按鍵，離線完整保存歷史喝水歷程與達標百分比，輕鬆培養健康飲水習慣。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">CSS Animation API、HTML5 Web Storage</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">上班族久坐補水提醒、健身減脂水分配額追蹤</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c2.use" class="text-slate-600 dark:text-slate-300">上班族久坐補水提醒、健身減脂水分配額追蹤</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/water-tracker.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -646,8 +719,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="finance">
           <div class="h-28 bg-gradient-to-br from-amber-500 via-orange-500 to-yellow-600 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">電商零售</span>
-              <h4 class="text-base font-extrabold leading-tight">楊老大飲料線上點餐</h4>
+              <span data-i18n="proj.c3.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">電商零售</span>
+              <h4 data-i18n="proj.c3.title" class="text-base font-extrabold leading-tight">楊老大飲料線上點餐</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-mug-hot"></i>
@@ -655,23 +728,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c3.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 具備完整品項選單、甜度冰塊客製、購物車即時結算及 LINE 一鍵訂單轉發與 Google 試算表同步功能，打造順暢的手機線上快速點餐流程。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">Google Apps Script Webhook、LINE URL Scheme</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">手搖店免排隊手機掃碼點餐、辦公室團購下午茶</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c3.use" class="text-slate-600 dark:text-slate-300">手搖店免排隊手機掃碼點餐、辦公室團購下午茶</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/boss-yang-beverage-shop.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -682,8 +755,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="divination">
           <div class="h-28 bg-gradient-to-br from-emerald-500 via-teal-500 to-green-600 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">互動抽籤</span>
-              <h4 class="text-base font-extrabold leading-tight">森林幼兒園幸運抽籤機</h4>
+              <span data-i18n="proj.c4.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">互動抽籤</span>
+              <h4 data-i18n="proj.c4.title" class="text-base font-extrabold leading-tight">森林幼兒園幸運抽籤機</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-gift"></i>
@@ -691,23 +764,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c4.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 專為校園活動設計的擬真抽籤互動機，支援即時從公開 Google Sheet CSV 同步名冊，配合歡樂童趣音效與動態翻牌，實現公平透明的隨機抽選。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">Google Sheets CSV Fetch API、Web Audio API</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">校園班級抽籤、尾牙抽獎、活動現場互動破冰</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c4.use" class="text-slate-600 dark:text-slate-300">校園班級抽籤、尾牙抽獎、活動現場互動破冰</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/forest-kindergarten-lucky-draw.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -718,8 +791,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="finance">
           <div class="h-28 bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">財務分析</span>
-              <h4 class="text-base font-extrabold leading-tight">MOPS 現金流分析室</h4>
+              <span data-i18n="proj.c5.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">財務分析</span>
+              <h4 data-i18n="proj.c5.title" class="text-base font-extrabold leading-tight">MOPS 現金流分析室</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-chart-line"></i>
@@ -727,23 +800,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c5.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 支援貼上公開資訊觀測站（MOPS）報表或上傳檔案，自動計算自由現金流、股利覆蓋率，並即時渲染雙期對比長條圖與動態餘額瀑布圖。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">SVG DOM Engine、HTML5 FileReader API</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">價值投資人財報解讀、企業營運現金動能快速健檢</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c5.use" class="text-slate-600 dark:text-slate-300">價值投資人財報解讀、企業營運現金動能快速健檢</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/public-cashflow-observatory.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -754,8 +827,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="finance">
           <div class="h-28 bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">即時氣象</span>
-              <h4 class="text-base font-extrabold leading-tight">全台一週天氣預報</h4>
+              <span data-i18n="proj.c6.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">即時氣象</span>
+              <h4 data-i18n="proj.c6.title" class="text-base font-extrabold leading-tight">全台一週天氣預報</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-cloud-sun-rain"></i>
@@ -763,23 +836,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c6.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 串接國際氣象開放 API，支援全台縣市即時切換、氣溫、相對濕度、風速即時觀測，並提供未來 7 天高低溫趨勢分析與動態氣象卡片。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">Open-Meteo Weather API (REST Fetch)</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">每日出門穿著與帶傘參考、週末跨縣市旅遊行程規劃</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c6.use" class="text-slate-600 dark:text-slate-300">每日出門穿著與帶傘參考、週末跨縣市旅遊行程規劃</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/taiwan-weekly-weather-forecast-gemini-pro.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -790,8 +863,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="security">
           <div class="h-28 bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-700 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">資安防護</span>
-              <h4 class="text-base font-extrabold leading-tight">企業資料去識別化</h4>
+              <span data-i18n="proj.c7.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">資安防護</span>
+              <h4 data-i18n="proj.c7.title" class="text-base font-extrabold leading-tight">企業資料去識別化</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-user-shield"></i>
@@ -799,23 +872,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c7.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 專為企業機密設計的前端脫敏工具，純瀏覽器端運算保證零外洩，自動遮蔽或假名化姓名、身分證字號、電話與金融帳號，提供精確規則切換。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">RegExp Matching Engine、Drag & Drop API</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">企業訓練 AI 模型的資料清洗、產學研究問卷去識別化</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c7.use" class="text-slate-600 dark:text-slate-300">企業訓練 AI 模型的資料清洗、產學研究問卷去識別化</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/enterprise-data-deidentification-claude.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -826,8 +899,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="divination">
           <div class="h-28 bg-gradient-to-br from-purple-800 via-indigo-900 to-slate-950 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">沉浸式體驗</span>
-              <h4 class="text-base font-extrabold leading-tight">月隱塔羅</h4>
+              <span data-i18n="proj.c8.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">沉浸式體驗</span>
+              <h4 data-i18n="proj.c8.title" class="text-base font-extrabold leading-tight">月隱塔羅</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-moon"></i>
@@ -835,23 +908,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c8.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 頂級奢華美學排版，支援 78 張完整偉特塔羅牌隨機抽取、正逆位判定，串接 Tarot API 與精闢繁體中文牌義庫，探索心靈與事業指引。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">Tarot API (tarotapi.dev REST)、Web Animation</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">感情/職涯抉擇指引、心理投射療癒、娛樂占卜</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c8.use" class="text-slate-600 dark:text-slate-300">感情/職涯抉擇指引、心理投射療癒、娛樂占卜</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/tarot-divination-gpt-plus.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -862,8 +935,8 @@
         <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="divination">
           <div class="h-28 bg-gradient-to-br from-pink-400 via-rose-400 to-amber-300 p-4 flex items-center justify-between text-white relative">
             <div>
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">可愛風運勢</span>
-              <h4 class="text-base font-extrabold leading-tight">星語萌寵 ✦ 一週星座運勢</h4>
+              <span data-i18n="proj.c9.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">可愛風運勢</span>
+              <h4 data-i18n="proj.c9.title" class="text-base font-extrabold leading-tight">星語萌寵 ✦ 一週星座運勢</h4>
             </div>
             <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
               <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -871,23 +944,23 @@
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p data-i18n="proj.c9.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                 日系圓潤可愛萌寵風格視覺，串接國際星座運勢 API，提供十二星座本週運勢解析、幸運色、幸運數字與心靈治癒系建議。
               </p>
               <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
+                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
                   <span class="text-slate-600 dark:text-slate-300">Free Horoscope API (REST Fetch)</span>
                 </div>
                 <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span class="text-slate-600 dark:text-slate-300">社群每日話題分享、每週好運指南、解壓放鬆</span>
+                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
+                  <span data-i18n="proj.c9.use" class="text-slate-600 dark:text-slate-300">社群每日話題分享、每週好運指南、解壓放鬆</span>
                 </div>
               </div>
             </div>
             <div class="pt-4 mt-2">
               <a href="web/tibame/tarot-divination-gemini.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span>打開作品</span>
+                <span data-i18n="proj.open">打開作品</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             </div>
@@ -911,8 +984,8 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-12">
         <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Featured Highlights</h2>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">重點專案里程碑與代表作品</h3>
-        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">結合跨國日系溝通、技術規格把控與團隊敏捷推進的實戰專案。</p>
+        <h3 data-i18n="mile.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">重點專案里程碑與代表作品</h3>
+        <p data-i18n="mile.subtitle" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">結合跨國日系溝通、技術規格把控與團隊敏捷推進的實戰專案。</p>
       </div>
 
       <div class="space-y-8">
@@ -920,21 +993,21 @@
         <!-- 【第一列：全寬大圖】百劍討妖傳綺譚 -->
         <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden shadow-sm hover:shadow-xl transition-all">
           <div class="relative w-full h-72 sm:h-84 md:h-96 bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-3 border-b border-slate-200 dark:border-slate-800">
-            <img id="img-hyakken" src="https://duk.tw/Z00kk3.png" alt="百劍討妖傳綺譚" class="w-full h-full object-contain" />
+            <img id="img-hyakken" src="https://duk.tw/Z00kk3.png" data-i18n-alt="mile.m1.alt" alt="百劍討妖傳綺譚" class="w-full h-full object-contain" />
             <div class="absolute top-4 left-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-md">
               Steam / NS / PS4 / PS5
             </div>
           </div>
           <div class="p-6 sm:p-8">
-            <h4 class="text-2xl font-black text-slate-900 dark:text-white">《百劍討妖傳綺譚》</h4>
-            <p class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1">遊戲設計師 (Game Designer) ｜ 7QUARK</p>
-            <p class="text-base text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+            <h4 data-i18n="mile.m1.title" class="text-2xl font-black text-slate-900 dark:text-white">《百劍討妖傳綺譚》</h4>
+            <p data-i18n="mile.m1.role" class="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-1">遊戲設計師 (Game Designer) ｜ 7QUARK</p>
+            <p data-i18n="mile.m1.desc" class="text-base text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
               於專案中後期加入，針對開發前期進度緩慢瓶頸，積極推動規格迭代與時程整合，加速 UI 與核心功能模組落地，有效協助團隊突破研發瓶頸並順利發行。
             </p>
             <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">規格迭代推進</span>
-              <span class="px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">系統測試與調優</span>
-              <span class="px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">多平台順利發布</span>
+              <span data-i18n="mile.m1.t1" class="px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">規格迭代推進</span>
+              <span data-i18n="mile.m1.t2" class="px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">系統測試與調優</span>
+              <span data-i18n="mile.m1.t3" class="px-3 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">多平台順利發布</span>
             </div>
           </div>
         </div>
@@ -946,23 +1019,23 @@
           <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
             <div>
               <div class="relative w-full h-64 sm:h-72 md:h-80 bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-3 border-b border-slate-200 dark:border-slate-800">
-                <img id="img-tolove" src="https://duk.tw/oitrZa.jpg" alt="出包王女 DARKNESS 真實公主" class="w-full h-full object-contain" />
-                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md">
+                <img id="img-tolove" src="https://duk.tw/oitrZa.jpg" data-i18n-alt="mile.m2.alt" alt="出包王女 DARKNESS 真實公主" class="w-full h-full object-contain" />
+                <div data-i18n="mile.m2.badge" class="absolute top-4 left-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-md">
                   PSVita 主機遊戲
                 </div>
               </div>
               <div class="p-6">
-                <h4 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">《出包王女 DARKNESS 真實公主》</h4>
-                <p class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 mt-1">專案經理 (PM) ｜ 與日本 Zerodiv 共同開發</p>
-                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                <h4 data-i18n="mile.m2.title" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">《出包王女 DARKNESS 真實公主》</h4>
+                <p data-i18n="mile.m2.role" class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 mt-1">專案經理 (PM) ｜ 與日本 Zerodiv 共同開發</p>
+                <p data-i18n="mile.m2.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
                   從早期 Prototype 試作到 Master up 全程參與。負責直接對接日本製作人、規格書日譯中與工程團隊時程進度把控，確保多重結局文字戀愛冒險遊戲順利如期發行。
                 </p>
               </div>
             </div>
             <div class="px-6 pb-6 pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">跨國團隊溝通</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">規格書日譯中</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">全程 Master Up 推進</span>
+              <span data-i18n="mile.m2.t1" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">跨國團隊溝通</span>
+              <span data-i18n="mile.m2.t2" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">規格書日譯中</span>
+              <span data-i18n="mile.m2.t3" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">全程 Master Up 推進</span>
             </div>
           </div>
 
@@ -970,23 +1043,23 @@
           <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
             <div>
               <div class="relative w-full h-64 sm:h-72 md:h-80 bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-3 border-b border-slate-200 dark:border-slate-800">
-                <img id="img-anime" src="https://duk.tw/AQRQq8.jpg" alt="日本知名動畫背景美術製作" class="w-full h-full object-contain" />
-                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white shadow-md">
+                <img id="img-anime" src="https://duk.tw/AQRQq8.jpg" data-i18n-alt="mile.m3.alt" alt="日本知名動畫背景美術製作" class="w-full h-full object-contain" />
+                <div data-i18n="mile.m3.badge" class="absolute top-4 left-4 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white shadow-md">
                   日本動畫背景美術
                 </div>
               </div>
               <div class="p-6">
-                <h4 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">《日本知名動畫背景美術製作》</h4>
-                <p class="text-xs sm:text-sm font-bold text-purple-600 dark:text-purple-400 mt-1">背景美術 ｜ 有限会社スタジオちゅーりっぷ</p>
-                <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                <h4 data-i18n="mile.m3.title" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">《日本知名動畫背景美術製作》</h4>
+                <p data-i18n="mile.m3.role" class="text-xs sm:text-sm font-bold text-purple-600 dark:text-purple-400 mt-1">背景美術 ｜ 有限会社スタジオちゅーりっぷ</p>
+                <p data-i18n="mile.m3.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
                   旅日期間參與超過 20 部日本電視動畫與劇場版作品（包含《魔法少女小圓[新編]叛逆的物語》、《偽戀》、《NO GAME NO LIFE 遊戲人生》等），奠定對世界觀與視覺美學的高標準掌控。
                 </p>
               </div>
             </div>
             <div class="px-6 pb-6 pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">20+ 部日系作品</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">場景世界觀設定</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">日系美術審美品管</span>
+              <span data-i18n="mile.m3.t1" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">20+ 部日系作品</span>
+              <span data-i18n="mile.m3.t2" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">場景世界觀設定</span>
+              <span data-i18n="mile.m3.t3" class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">日系美術審美品管</span>
             </div>
           </div>
 
@@ -1002,20 +1075,20 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
           <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Portfolio Database</h2>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">完整參與作品與專案庫</h3>
-          <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">涵蓋遊戲製作、遊戲營運/社群管理及日本動畫背景美術作品。</p>
+          <h3 data-i18n="works.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">完整參與作品與專案庫</h3>
+          <p data-i18n="works.subtitle" class="text-slate-600 dark:text-slate-400 text-sm mt-1">涵蓋遊戲製作、遊戲營運/社群管理及日本動畫背景美術作品。</p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="relative">
             <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input type="text" id="work-search" placeholder="搜尋作品名稱..." class="pl-9 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-56" />
+            <input type="text" id="work-search" data-i18n-placeholder="works.searchPlaceholder" placeholder="搜尋作品名稱..." class="pl-9 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-56" />
           </div>
           <div class="flex items-center gap-1.5 p-1 bg-slate-200 dark:bg-slate-900 rounded-xl overflow-x-auto no-scrollbar text-xs font-semibold border border-slate-200/60 dark:border-slate-800">
-            <button class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg active bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all" data-category="all">全部</button>
-            <button class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" data-category="dev">遊戲製作</button>
-            <button class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" data-category="ops">遊戲營運/社群</button>
-            <button class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" data-category="art">背景美術</button>
+            <button data-i18n="works.catAll" class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg active bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm transition-all" data-category="all">全部</button>
+            <button data-i18n="works.catDev" class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" data-category="dev">遊戲製作</button>
+            <button data-i18n="works.catOps" class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" data-category="ops">遊戲營運/社群</button>
+            <button data-i18n="works.catArt" class="filter-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all" data-category="art">背景美術</button>
           </div>
         </div>
       </div>
@@ -1039,7 +1112,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">Core Competencies</h2>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">跨領域核心職能</h3>
+        <h3 data-i18n="skills.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">跨領域核心職能</h3>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1047,8 +1120,8 @@
           <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-language"></i>
           </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">日文商務溝通與談判</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="skills.s1.title" class="text-lg font-bold text-slate-900 dark:text-white">日文商務溝通與談判</h4>
+          <p data-i18n="skills.s1.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             具備 4 年日本留學與在職經歷，專精於跨國遊戲外包對接、規格書雙向翻譯、日本 IP 監修協商及展會隨行翻譯。
           </p>
         </div>
@@ -1057,8 +1130,8 @@
           <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-brain"></i>
           </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">AI 專案管理實務</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="skills.s2.title" class="text-lg font-bold text-slate-900 dark:text-white">AI 專案管理實務</h4>
+          <p data-i18n="skills.s2.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             正於專業職訓機構精進 AI 工作流與專案管理架構，擅長導入生成式 AI 與自動化工具提升規格設計與開發團隊協作效率。
           </p>
         </div>
@@ -1067,8 +1140,8 @@
           <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-cubes"></i>
           </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">遊戲企劃與規格設計</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="skills.s3.title" class="text-lg font-bold text-slate-900 dark:text-white">遊戲企劃與規格設計</h4>
+          <p data-i18n="skills.s3.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             熟悉 Unity 開發流程、各平台遊戲規格書（GDD）撰寫、QA 測試調優、UI/UX 流程規劃與數值系統架構。
           </p>
         </div>
@@ -1077,8 +1150,8 @@
           <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-chart-line"></i>
           </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">手遊營運與數據洞察</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="skills.s4.title" class="text-lg font-bold text-slate-900 dark:text-white">手遊營運與數據洞察</h4>
+          <p data-i18n="skills.s4.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             具備台港澳及日本市場手遊運營實戰，專精遊戲 In-game 活動排程、後台工具操作、社群粉絲團經營與留存率/ARPPU 指標分析。
           </p>
         </div>
@@ -1087,8 +1160,8 @@
           <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-certificate"></i>
           </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">日本動漫 IP 授權與監修</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="skills.s5.title" class="text-lg font-bold text-slate-900 dark:text-white">日本動漫 IP 授權與監修</h4>
+          <p data-i18n="skills.s5.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             熟稔日本知名動漫 IP 授權申請、合約規範、原廠監修反饋對接與週邊商品化專案進程控管。
           </p>
         </div>
@@ -1097,8 +1170,8 @@
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-paintbrush"></i>
           </div>
-          <h4 class="text-lg font-bold text-slate-900 dark:text-white">動畫美術設定與美學掌控</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="skills.s6.title" class="text-lg font-bold text-slate-900 dark:text-white">動畫美術設定與美學掌控</h4>
+          <p data-i18n="skills.s6.desc" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             曾於日本專業動畫製作工作室操刀 20 多部知名作品背景，具備紮實的手繪與數位美術功底，能精準把關專案視覺品質。
           </p>
         </div>
@@ -1111,20 +1184,20 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
         <h2 class="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">FAQ</h2>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">常見問題與合作形式</h3>
+        <h3 data-i18n="faq.title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">常見問題與合作形式</h3>
       </div>
 
       <div class="space-y-4">
         <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h4 class="font-bold text-slate-900 dark:text-white text-base">Q: 目前可以承接哪些類型的合作或職務？</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="faq.q1" class="font-bold text-slate-900 dark:text-white text-base">Q: 目前可以承接哪些類型的合作或職務？</h4>
+          <p data-i18n="faq.a1" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             主要提供全職/約聘之「AI 專案經理」、「遊戲專案經理/主企劃」、「IP 授權專案統籌」等職位。同時亦可承接日語商務口譯、海外展會接待、遊戲/動漫在線在地化翻譯或相關外包顧問。
           </p>
         </div>
 
         <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h4 class="font-bold text-slate-900 dark:text-white text-base">Q: 為什麼您的背景能為團隊帶來獨特價值？</h4>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          <h4 data-i18n="faq.q2" class="font-bold text-slate-900 dark:text-white text-base">Q: 為什麼您的背景能為團隊帶來獨特價值？</h4>
+          <p data-i18n="faq.a2" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
             我具備少見的「美術視覺 + 程式規格 + 日語跨國協作 + 商業運營」四重交集。能無障礙理解工程師與美術的痛點，以日語直接與原廠或製作人對齊目標，消弭溝通落差並推動 Master up 落地。
           </p>
         </div>
@@ -1139,7 +1212,7 @@
       <div class="flex items-center gap-6">
         <a href="https://www.linkedin.com/in/cassellteng" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600" aria-label="LinkedIn"><i class="fa-brands fa-linkedin text-lg"></i></a>
         <a href="https://www.behance.net/cassellteng" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600" aria-label="Behance"><i class="fa-brands fa-behance text-lg"></i></a>
-        <button onclick="openContactModal()" class="hover:text-indigo-600" aria-label="聯絡表單"><i class="fa-solid fa-envelope text-lg"></i></button>
+        <button onclick="openContactModal()" data-i18n-aria="footer.contactAria" class="hover:text-indigo-600" aria-label="聯絡表單"><i class="fa-solid fa-envelope text-lg"></i></button>
       </div>
     </div>
   </footer>
@@ -1147,41 +1220,41 @@
   <!-- 線上聯絡表單彈窗 (MODAL) -->
   <div id="contact-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
     <div class="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
-      <button onclick="closeContactModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white bg-slate-100 dark:bg-slate-800 transition-colors" aria-label="關閉聯絡表單">
+      <button onclick="closeContactModal()" data-i18n-aria="modal.closeAria" class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white bg-slate-100 dark:bg-slate-800 transition-colors" aria-label="關閉聯絡表單">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
       <div class="mb-6">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 mb-2">
-          <i class="fa-solid fa-paper-plane"></i> 聯絡我
+          <i class="fa-solid fa-paper-plane"></i> <span data-i18n="modal.badge">聯絡我</span>
         </div>
-        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">開啟合作洽談</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">填寫下方資訊，系統將直接傳送至我的管理清單，我會盡快回覆您！</p>
+        <h3 data-i18n="modal.title" class="text-2xl font-bold text-slate-900 dark:text-white">開啟合作洽談</h3>
+        <p data-i18n="modal.subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">填寫下方資訊，系統將直接傳送至我的管理清單，我會盡快回覆您！</p>
       </div>
 
       <form id="contact-form" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">您的姓名 / 稱呼 *</label>
-          <input type="text" name="name" required placeholder="例如：林經理 / 田中先生" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label data-i18n="modal.nameLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">您的姓名 / 稱呼 *</label>
+          <input type="text" name="name" required data-i18n-placeholder="modal.namePh" placeholder="例如：林經理 / 田中先生" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">電子信箱 (E-mail) *</label>
+          <label data-i18n="modal.emailLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">電子信箱 (E-mail) *</label>
           <input type="email" name="email" required placeholder="your.email@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">洽談主旨</label>
-          <input type="text" name="subject" placeholder="例如：專案經理職缺 / 日語商務外包諮詢" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label data-i18n="modal.subjectLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">洽談主旨</label>
+          <input type="text" name="subject" data-i18n-placeholder="modal.subjectPh" placeholder="例如：專案經理職缺 / 日語商務外包諮詢" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">留言內容 *</label>
-          <textarea name="message" rows="4" required placeholder="請簡述您的需求、合作形式或職位介紹..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <label data-i18n="modal.msgLabel" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">留言內容 *</label>
+          <textarea name="message" rows="4" required data-i18n-placeholder="modal.msgPh" placeholder="請簡述您的需求、合作形式或職位介紹..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
         <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 active:scale-95 transition-all">
-          <span id="btn-text">確認送出表單</span>
+          <span id="btn-text" data-i18n="modal.submit">確認送出表單</span>
           <i id="btn-spinner" class="fa-solid fa-spinner fa-spin hidden"></i>
         </button>
       </form>
@@ -1196,6 +1269,385 @@
 
   <!-- JavaScript 邏輯 -->
   <script>
+    // 0. 多語系設定與日文翻譯字典 (繁體中文 / 日本語)
+    const jaTranslations = {
+      "nav.about": "自己紹介",
+      "nav.experience": "職務経歴",
+      "nav.personal": "個人開発",
+      "nav.projects": "制作実績一覧",
+      "nav.milestones": "主要実績",
+      "nav.works": "参加作品DB",
+      "nav.skills": "コアスキル",
+      "nav.faq": "よくある質問",
+      "header.bgmTitle": "BGMを再生／一時停止",
+      "header.themeTitle": "ライト／ダークモード切替",
+      "header.contact": "お問い合わせ",
+      "header.menuAria": "メニューを開く",
+      "header.mobileContact": "お問い合わせ（フォーム）",
+
+      "hero.role": "アニメ関連ビジネス業務<br />ゲーム開発・運営マネジメント<br />AI プロジェクトマネジメント",
+      "hero.badge": "日台アニメ・ゲーム業界 10年以上のキャリア",
+      "hero.headline": '日本のアニメ背景美術、ゲーム開発から <span class="whitespace-nowrap"><span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-violet-500">AIプロジェクト推進</span>へ</span>',
+      "hero.p1": "日本のアニメ背景美術を原点に、ゲーム企画、プロジェクト管理、IPライセンス業務まで、10年以上にわたりアニメ・ゲーム業界で領域横断のスキルを培ってきました：<strong>日本語ビジネス折衝、背景・グラフィック制作、仕様設計、Unity開発連携、プロジェクト推進</strong>。日本への出張商談経験も豊富で、東京ゲームショウやChinaJoyなどの国際展示会にも参加しました。",
+      "hero.p2": "最も印象深い実績は、PSVita版『To LOVEる-とらぶる- ダークネス トゥループリンセス』のプロジェクトマネージャー担当です。日本のプロデューサーとの窓口折衝、仕様書の日本語翻訳、開発スケジュール管理を担い、初期プロトタイプからマスターアップまで全工程を推進しました。",
+      "hero.p3": "現在は職業訓練校にて <strong>AIプロジェクトマネジメント</strong> を体系的に学び、10年以上磨いてきた部門横断のコミュニケーション力と進行管理力を IT・AI 分野へ展開しています。<strong>技術・コミュニケーション・実行をつなぐ人材</strong>をお探しでしたら、ぜひお気軽にご連絡ください。",
+      "hero.ctaContact": "お問い合わせ",
+      "hero.ctaBehance": "Behance ポートフォリオ",
+
+      "exp.title": "職務経歴",
+      "exp.subtitle": "日台のアニメ・ゲーム・テック業界における職歴。",
+      "exp.range": "新しい順 ｜ 2026-06 ← 2009-08",
+      "exp.role1": "IPライセンス担当",
+      "exp.role2": "ゲームデザイナー",
+      "exp.role3": "ビジネス担当",
+      "exp.role4": "プロダクトアシスタントマネージャー",
+      "exp.role5": "版権ライセンス担当",
+      "exp.role6": "プロジェクトマネージャー",
+      "exp.role7": "グラフィックデザイナー",
+      "exp.role8": "背景美術",
+      "exp.role9": "教授アシスタント（アルバイト）",
+      "exp.company9": "国立台湾大学医学部附属病院（台大医院）",
+
+      "edu.title": "学歴",
+      "edu.range": "新しい順 ｜ 2013-03 ← 1999-09",
+      "edu.school1": "日本工学院専門学校",
+      "edu.major1": "マンガ・アニメーション科",
+      "edu.school2": "義守大学（台湾）",
+      "edu.major2": "応用日本語学科",
+      "edu.school3": "復興高級中学（高校）",
+
+      "personal.title": "個人制作・インディー開発",
+      "personal.subtitle": "要件定義・インタラクション設計から公開運用まで、個人で一貫して企画・実装したWebアプリおよびオリジナルブラウザゲーム。",
+      "personal.p1.badge": "職業訓練・個人課題制作",
+      "personal.p1.title": "スコッドアップ | オンラインでリアルタイムに集まりを調整",
+      "personal.p1.desc": "職業訓練期間中に開発したリアルタイム日程調整プラットフォーム。登録不要でルームを作成でき、2ヶ月分のカレンダーヒートマップ、時間帯指定、候補地投票、短縮URL・QRコード共有に対応。確定後はワンクリックで Google カレンダー登録や .ics 書き出しが可能です。",
+      "personal.p1.featLabel": '<i class="fa-solid fa-plug text-[11px] text-amber-600 dark:text-amber-400"></i> 連携機能：',
+      "personal.p1.featVal": "Googleログイン・クラウド同期、Googleカレンダー／.ics出力、Googleマップ、QRコード、繁・英・日の3言語切替",
+      "personal.p1.useVal": "友人との食事会の日程調整、サークル活動の投票、チーム会議のスケジューリング",
+      "personal.p1.cta": "Webアプリを開く",
+
+      "personal.p2.badge": "個人開発ミニゲーム",
+      "personal.p2.title": "星落ピンボール団（Starfall Pinball）",
+      "personal.p2.desc": "フロントエンドのみで構築したドット絵ファンタジー風ピンボール・ボスバトルゲーム。3人の冒険者ボール（アイン、ルミ、フラ）を操作し、左右フリッパーとパーティスキル連携で「星眠の森」「霜晶の遺跡」「燼月の火山」の3ステージに挑みます。",
+      "personal.p2.techLabel": '<i class="fa-solid fa-code text-[11px] text-indigo-500"></i> 技術実装：',
+      "personal.p2.techVal": "HTML5 Canvasドット描画、120Hz物理衝突エンジン、Web Audioシンセ効果音、LocalStorageハイスコア保存",
+      "personal.p2.ctrlLabel": '<i class="fa-solid fa-gamepad text-[11px] text-emerald-500"></i> 操作対応：',
+      "personal.p2.ctrlVal": "PCキーボード（F / J フリッパー・1 / 2 / 3 スキル）およびスマホ左右タッチ操作",
+      "personal.p2.cta": "ゲームをプレイ",
+
+      "label.useCaseLg": '<i class="fa-solid fa-bullseye text-[11px] text-emerald-500"></i> 活用シーン：',
+      "label.useCaseSm": '<i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 活用シーン：',
+      "label.apiSm": '<i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：',
+
+      "proj.title": "制作実績一覧",
+      "proj.tag": "職業訓練コース課題制作",
+      "proj.subtitle": "インタラクティブな機能を備えた授業制作Webアプリ 全9作品を収録",
+      "proj.catAll": "すべて (9)",
+      "proj.catSecurity": "セキュリティ・匿名化",
+      "proj.catHealth": "ヘルスケア・生活",
+      "proj.catFinance": "金融・天気",
+      "proj.catDivination": "占い・エンタメ",
+      "proj.open": "作品を開く",
+
+      "proj.c1.badge": "健康管理",
+      "proj.c1.title": "血圧健康記録マネージャー",
+      "proj.c1.desc": "毎日の収縮期血圧・拡張期血圧・脈拍を記録し、リアルタイム推移グラフで可視化。健康基準に基づき血圧区分を自動判定し、日々のセルフチェックや通院前の数値整理を支援。",
+      "proj.c1.use": "在宅介護、慢性疾患の自己血圧管理、診察前の数値整理",
+
+      "proj.c2.badge": "生活習慣",
+      "proj.c2.title": "毎日の水分補給トラッカー",
+      "proj.c2.desc": "滑らかな波アニメーションを採用し、1日の目標水分量やクイック記録ボタンをカスタマイズ可能。履歴と達成率をオフラインで保存し、健康的な水分補給の習慣化をサポート。",
+      "proj.c2.use": "デスクワーク中の水分補給リマインダー、筋トレ・ダイエット時の水分管理",
+
+      "proj.c3.badge": "EC・小売",
+      "proj.c3.title": "楊老大ドリンク オンライン注文",
+      "proj.c3.desc": "メニュー一覧、甘さ・氷のカスタマイズ、カート自動計算に加え、LINEワンクリック注文送信と Google スプレッドシート同期機能を備え、スムーズなモバイル注文を実現。",
+      "proj.c3.use": "行列不要のQRコード注文、オフィスのまとめ買い・差し入れ注文",
+
+      "proj.c4.badge": "抽選アプリ",
+      "proj.c4.title": "森の幼稚園 ラッキー抽選機",
+      "proj.c4.desc": "学校イベント向けに設計したリアルな抽選演出アプリ。公開 Google シートの CSV から名簿をリアルタイム取得し、楽しい効果音とカード演出で公平・透明な抽選を実施。",
+      "proj.c4.use": "クラス内抽選、忘年会・イベントの景品抽選、アイスブレイク",
+
+      "proj.c5.badge": "財務分析",
+      "proj.c5.title": "MOPS キャッシュフロー分析室",
+      "proj.c5.desc": "公開情報観測站（MOPS）の財務諸表貼り付けやファイル読み込みに対応。フリーキャッシュフローや配当カバレッジ率を自動算出し、2期間比較棒グラフと残高ウォーターフォール図を即時描画。",
+      "proj.c5.use": "バリュー投資家の決算分析、企業の営業キャッシュ創出力の簡易診断",
+
+      "proj.c6.badge": "リアルタイム天気",
+      "proj.c6.title": "台湾全土 週間天気予報",
+      "proj.c6.desc": "国際気象オープンAPIと連携し、台湾各県市の切り替え、気温・相対湿度・風速のリアルタイム観測、今後7日間の最高・最低気温トレンド分析を提供。",
+      "proj.c6.use": "毎日の服装・傘の判断、週末の国内旅行プランニング",
+
+      "proj.c7.badge": "セキュリティ",
+      "proj.c7.title": "企業データ匿名化・マスキングツール",
+      "proj.c7.desc": "企業の機密データ保護に特化したフロントエンド匿名化ツール。ブラウザ完結で外部送信ゼロを保証し、氏名・ID番号・電話番号・口座番号をルールに基づき自動マスキング・仮名化。",
+      "proj.c7.use": "AIモデル学習用データの前処理、産学連携アンケートの匿名加工",
+
+      "proj.c8.badge": "没入体験",
+      "proj.c8.title": "月隠タロット（Moonveil Tarot）",
+      "proj.c8.desc": "78枚のウェイト版タロットカードによるランダムドローと正逆位置判定に対応。Tarot API と詳細な解説データを連携し、心やキャリアの指針を占うラグジュアリーなWeb体験。",
+      "proj.c8.use": "恋愛・キャリアの意思決定ヒント、心理投影・リフレッシュ占い",
+
+      "proj.c9.badge": "かわいい星占い",
+      "proj.c9.title": "星語ペット ✦ 週間星座占い",
+      "proj.c9.desc": "日本のゆめかわ・ゆるキャラ風のビジュアルで、海外の星座占いAPIと連携。12星座の今週の運勢、ラッキーカラー、ラッキーナンバー、癒やしのアドバイスを提供。",
+      "proj.c9.use": "SNSでの毎日の話題シェア、週間開運ガイド、リラックス",
+
+      "mile.title": "主要プロジェクト実績・代表作",
+      "mile.subtitle": "日本側との円滑な折衝、技術仕様の品質管理、アジャイルな推進力を結集した実戦プロジェクト。",
+      "mile.m1.alt": "百剣討妖伝綺譚",
+      "mile.m1.title": "『百剣討妖伝綺譚』",
+      "mile.m1.role": "ゲームデザイナー ｜ 7QUARK",
+      "mile.m1.desc": "プロジェクト中後期より参画。開発初期の遅延ボトルネックに対し、仕様の反復改善とスケジュール統合を主導し、UIおよびコア機能モジュールの実装を加速させ、マルチプラットフォームでのリリース達成に貢献。",
+      "mile.m1.t1": "仕様改善・推進",
+      "mile.m1.t2": "システム検証・調整",
+      "mile.m1.t3": "マルチプラットフォーム発売",
+
+      "mile.m2.alt": "To LOVEる-とらぶる- ダークネス トゥループリンセス",
+      "mile.m2.badge": "PSVita コンソールゲーム",
+      "mile.m2.title": "『To LOVEる-とらぶる- ダークネス トゥループリンセス』",
+      "mile.m2.role": "プロジェクトマネージャー ｜ 株式会社ゼロディブ共同開発",
+      "mile.m2.desc": "初期プロトタイプからマスターアップまで全工程を担当。日本のプロデューサーとの直接折衝、仕様書の日中翻訳、開発チームの進捗管理を担い、マルチエンディング恋愛アドベンチャーの予定通りの発売を実現。",
+      "mile.m2.t1": "日台クロスチーム折衝",
+      "mile.m2.t2": "仕様書の日中翻訳",
+      "mile.m2.t3": "マスターアップ全工程推進",
+
+      "mile.m3.alt": "日本の著名アニメ背景美術制作",
+      "mile.m3.badge": "日本のアニメ背景美術",
+      "mile.m3.title": "『日本の著名アニメ作品 背景美術制作』",
+      "mile.m3.role": "背景美術 ｜ 有限会社スタジオちゅーりっぷ",
+      "mile.m3.desc": "在日期間中、20本以上の日本のテレビアニメ・劇場版作品（『劇場版 魔法少女まどか☆マギカ［新編］叛逆の物語』『ニセコイ』『ノーゲーム・ノーライフ』等）の背景美術に参加。世界観構築とビジュアル品質への高い審美眼を培う。",
+      "mile.m3.t1": "20作品以上の実績",
+      "mile.m3.t2": "背景・世界観表現",
+      "mile.m3.t3": "日本基準の美術品質管理",
+
+      "works.title": "参加作品・プロジェクトデータベース",
+      "works.subtitle": "ゲーム開発、ゲーム運営／コミュニティ管理、日本アニメ背景美術の参加実績を網羅。",
+      "works.searchPlaceholder": "作品名・キーワードで検索...",
+      "works.catAll": "すべて",
+      "works.catDev": "ゲーム開発",
+      "works.catOps": "ゲーム運営／SNS",
+      "works.catArt": "背景美術",
+
+      "skills.title": "領域横断コアコンピテンシー",
+      "skills.s1.title": "日本語ビジネス折衝・交渉",
+      "skills.s1.desc": "4年間の日本留学・就労経験を有し、日台ゲーム開発の窓口折衝、仕様書の日中双方向翻訳、日本IP監修交渉、展示会アテンド通訳に精通。",
+      "skills.s2.title": "AIプロジェクトマネジメント実務",
+      "skills.s2.desc": "専門の職業訓練機関でAIワークフローとプロジェクト管理手法を習得中。生成AIや自動化ツールを導入し、仕様設計と開発チームの生産性向上を推進。",
+      "skills.s3.title": "ゲーム企画・仕様設計",
+      "skills.s3.desc": "Unity開発フローに精通し、マルチプラットフォーム向け企画書・仕様書作成、QA検証・調整、UI/UX導線設計、パラメータ設計を担当。",
+      "skills.s4.title": "スマホゲーム運営・データ分析",
+      "skills.s4.desc": "台湾・香港・マカオおよび日本市場でのゲーム運営実務経験を持ち、ゲーム内イベント設計、管理ツール運用、SNSコミュニティ運営、継続率・ARPPU指標分析に強み。",
+      "skills.s5.title": "日本アニメIPライセンス・監修対応",
+      "skills.s5.desc": "日本の著名アニメIPのライセンス申請、契約条件調整、版元監修フィードバック対応、グッズ商品化プロジェクトの進行管理を熟知。",
+      "skills.s6.title": "アニメ背景美術・ビジュアル品質管理",
+      "skills.s6.desc": "日本の専門アニメ背景スタジオにて20本以上の著名作品を担当。手描き・デジタル双方の確かな画力を活かし、プロジェクトのビジュアル品質を的確に統括。",
+
+      "faq.title": "よくある質問・協業形態",
+      "faq.q1": "Q. 現在、どのような業務・ポジションでの参画が可能ですか？",
+      "faq.a1": "正社員・契約社員として「AIプロジェクトマネージャー」「ゲームプロジェクトマネージャー／リードプランナー」「IPライセンス統括」などのポジションに対応可能です。また、日本語ビジネス通訳、海外展示会アテンド、ゲーム・アニメのローカライズ翻訳や業務委託アドバイザーもご相談いただけます。",
+      "faq.q2": "Q. これまでのキャリアはチームにどのような価値をもたらしますか？",
+      "faq.a2": "「背景美術の知見 × 技術・仕様設計 × 日本語での国際連携 × 事業運営」という稀有な4領域の掛け合わせが強みです。エンジニアとデザイナー双方の課題を的確に理解し、日本語で版元・プロデューサーと直接目線を合わせ、認識の齟齬をなくしてリリースまで完遂します。",
+
+      "footer.contactAria": "お問い合わせフォーム",
+      "modal.closeAria": "お問い合わせフォームを閉じる",
+      "modal.badge": "お問い合わせ",
+      "modal.title": "お問い合わせ・ご相談",
+      "modal.subtitle": "下記フォームをご記入の上送信いただくと、管理リストへ直接届きます。折り返しご連絡いたします。",
+      "modal.nameLabel": "お名前 / ご担当者名 *",
+      "modal.namePh": "例：田中様 / 佐藤部長",
+      "modal.emailLabel": "メールアドレス (E-mail) *",
+      "modal.subjectLabel": "件名",
+      "modal.subjectPh": "例：プロジェクトマネージャー職のご相談 / 日本語ビジネス通訳の依頼",
+      "modal.msgLabel": "お問い合わせ内容 *",
+      "modal.msgPh": "ご要件、協業形態、募集ポジションの概要などをご記入ください...",
+      "modal.submit": "送信する"
+    };
+
+    const uiI18n = {
+      zh: {
+        docTitle: "鄧棋耀 Cassell Teng | 動漫遊戲跨領域專案經理 & AI 專案管理",
+        metaDesc: "鄧棋耀（Cassell Teng）具備 10 年以上動漫與遊戲產業跨領域經驗：從日本動畫背景美術、日文商務溝通、遊戲主企劃、跨國專案管理到 IP 授權，並整合 AI 輔助開發與前端應用作品集。",
+        langBtnLabel: "繁體中文",
+        langBtnTitle: "切換語言",
+        langSwitched: "已切換為繁體中文",
+        projectsCollapse: "收合部分網頁作品",
+        projectsExpand: (n) => `展開更多網頁作品（還有 ${n} 款）`,
+        worksEmpty: "查無相關作品，請嘗試其他關鍵字。",
+        worksCollapse: "收合部分參與作品",
+        worksExpand: (n) => `展開全部參與作品（還有 ${n} 項）`,
+        bgmPlaying: "背景音樂播放中 🎵",
+        bgmBlocked: "瀏覽器限制自動播放，請再點一次",
+        bgmPaused: "背景音樂已暫停",
+        formSending: "傳送中...",
+        formSubmit: "確認送出表單",
+        formSuccess: "資料已成功送出！感謝您的聯絡！",
+        formError: "送出失敗，請直接來信洽詢"
+      },
+      ja: {
+        docTitle: "鄧棋耀（Cassell Teng）| アニメ・ゲームプロジェクトマネージャー・AIプロジェクト推進",
+        metaDesc: "鄧棋耀（Cassell Teng）は日台のアニメ・ゲーム業界で10年以上の経験を持つプロジェクトマネージャー。日本のアニメ背景美術から日本語ビジネス折衝、リードプランナー、ゲーム開発管理、IPライセンス、AIプロジェクト推進まで幅広く対応。",
+        langBtnLabel: "日本語",
+        langBtnTitle: "言語切替",
+        langSwitched: "日本語に切り替えました",
+        projectsCollapse: "一部を折りたたむ",
+        projectsExpand: (n) => `さらにWeb作品を表示（残り ${n} 件）`,
+        worksEmpty: "該当する作品が見つかりません。別のキーワードをお試しください。",
+        worksCollapse: "一部を折りたたむ",
+        worksExpand: (n) => `すべての参加作品を表示（残り ${n} 件）`,
+        bgmPlaying: "BGM再生中 🎵",
+        bgmBlocked: "ブラウザの自動再生制限により、もう一度クリックしてください",
+        bgmPaused: "BGMを一時停止しました",
+        formSending: "送信中...",
+        formSubmit: "送信する",
+        formSuccess: "送信が完了しました。お問い合わせありがとうございます！",
+        formError: "送信に失敗しました。お手数ですが直接ご連絡ください"
+      }
+    };
+
+    const zhSnapshot = { text: {}, html: {}, placeholder: {}, title: {}, aria: {}, alt: {} };
+    let currentLang = 'zh';
+
+    function captureZhSnapshot() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (!(key in zhSnapshot.text)) zhSnapshot.text[key] = el.textContent;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (!(key in zhSnapshot.html)) zhSnapshot.html[key] = el.innerHTML;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (!(key in zhSnapshot.placeholder)) zhSnapshot.placeholder[key] = el.getAttribute('placeholder') || '';
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (!(key in zhSnapshot.title)) zhSnapshot.title[key] = el.getAttribute('title') || '';
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (!(key in zhSnapshot.aria)) zhSnapshot.aria[key] = el.getAttribute('aria-label') || '';
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (!(key in zhSnapshot.alt)) zhSnapshot.alt[key] = el.getAttribute('alt') || '';
+      });
+    }
+
+    function applyLanguage(lang, notify = false) {
+      currentLang = lang === 'ja' ? 'ja' : 'zh';
+      try {
+        localStorage.setItem('lang', currentLang);
+      } catch (e) {}
+
+      const isJa = currentLang === 'ja';
+      const t = uiI18n[currentLang];
+
+      document.documentElement.lang = isJa ? 'ja' : 'zh-TW';
+      document.title = t.docTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', t.metaDesc);
+
+      const langBtn = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+      if (langLabel) langLabel.textContent = t.langBtnLabel;
+      if (langBtn) {
+        langBtn.setAttribute('title', t.langBtnTitle);
+        langBtn.setAttribute('aria-label', t.langBtnTitle);
+      }
+      document.querySelectorAll('[data-lang-option]').forEach(opt => {
+        const isActive = opt.getAttribute('data-lang-option') === currentLang;
+        const check = opt.querySelector('.lang-check');
+        if (check) check.classList.toggle('hidden', !isActive);
+        opt.classList.toggle('text-indigo-600', isActive);
+        opt.classList.toggle('dark:text-indigo-400', isActive);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = isJa ? jaTranslations[key] : zhSnapshot.text[key];
+        if (val !== undefined) el.textContent = val;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        const val = isJa ? jaTranslations[key] : zhSnapshot.html[key];
+        if (val !== undefined) el.innerHTML = val;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        const val = isJa ? jaTranslations[key] : zhSnapshot.placeholder[key];
+        if (val !== undefined) el.setAttribute('placeholder', val);
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        const val = isJa ? jaTranslations[key] : zhSnapshot.title[key];
+        if (val !== undefined) el.setAttribute('title', val);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria');
+        const val = isJa ? jaTranslations[key] : zhSnapshot.aria[key];
+        if (val !== undefined) el.setAttribute('aria-label', val);
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        const val = isJa ? jaTranslations[key] : zhSnapshot.alt[key];
+        if (val !== undefined) el.setAttribute('alt', val);
+      });
+
+      const submitBtnEl = document.getElementById('submit-btn');
+      const btnTextEl = document.getElementById('btn-text');
+      if (btnTextEl && submitBtnEl && !submitBtnEl.disabled) {
+        btnTextEl.innerText = t.formSubmit;
+      }
+
+      renderProjectCards();
+      filterWorks();
+
+      if (notify) {
+        showToast(t.langSwitched, "info");
+      }
+    }
+
+    function toggleLangMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-toggle');
+      const chevron = document.getElementById('lang-chevron');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      if (chevron) chevron.classList.toggle('rotate-180', isHidden);
+    }
+
+    function closeLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-toggle');
+      const chevron = document.getElementById('lang-chevron');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (chevron) chevron.classList.remove('rotate-180');
+    }
+
+    function selectLanguage(lang) {
+      closeLangMenu();
+      if (lang !== currentLang) {
+        applyLanguage(lang, true);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('lang-dropdown');
+      if (dropdown && !dropdown.contains(e.target)) {
+        closeLangMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+
     // 1. 網頁作品目錄分類篩選與摺疊展開
     const PROJECT_COLLAPSED_LIMIT = 3;
     let currentProjectCategory = 'all';
@@ -1227,11 +1679,12 @@
       if (toggleWrap && toggleText && toggleIcon) {
         if (currentProjectCategory === 'all' && matchingCards.length > PROJECT_COLLAPSED_LIMIT) {
           toggleWrap.style.display = 'flex';
+          const t = uiI18n[currentLang];
           if (isProjectsExpanded) {
-            toggleText.textContent = '收合部分網頁作品';
+            toggleText.textContent = t.projectsCollapse;
             toggleIcon.className = 'fa-solid fa-chevron-up text-[11px]';
           } else {
-            toggleText.textContent = `展開更多網頁作品（還有 ${matchingCards.length - PROJECT_COLLAPSED_LIMIT} 款）`;
+            toggleText.textContent = t.projectsExpand(matchingCards.length - PROJECT_COLLAPSED_LIMIT);
             toggleIcon.className = 'fa-solid fa-chevron-down text-[11px]';
           }
         } else {
@@ -1267,42 +1720,42 @@
 
     // 2. 完整參與作品與專案庫清單
     const worksData = [
-      { title: "Steam / PS4 / PS5 / NS「百劍討妖傳綺譚」", category: "dev", tag: "Console/PC", desc: "擔任遊戲設計師，推動規格迭代加速 UI 與功能落地，使遊戲順利發布。" },
-      { title: "PSVita「To LOVEる-とらぶる- ダークネス トゥループリンセス」", category: "dev", tag: "PSVita", desc: "擔任專案經理，全程對接日本 Zerodiv 團隊，由 Prototype 到 Master up。" },
-      { title: "手機遊戲「小鳥之翼：揮桿吧！高球少女！」", category: "dev", tag: "Mobile", desc: "萬代南夢宮 IP 授權手遊，擔任主企劃主導規格設計與完整研發上線。" },
-      { title: "網頁遊戲「スケ雀刑事」", category: "dev", tag: "Web/Mobile", desc: "與日本 Hot&Cool 共同開發之戰鬥麻將遊戲，參與規格確認與專案收尾。" },
-      { title: "妖怪手錶噗尼噗尼", category: "ops", tag: "營運/社群", desc: "原廠溝通、遊戲活動安排、在地化翻譯、新聞稿發布與數據分析。" },
-      { title: "#COMPASS-戰鬥神意解析系統-", category: "ops", tag: "營運/社群", desc: "社群粉絲團運營、遊戲測試、在地化溝通與玩家社群管理。" },
-      { title: "克魯賽德戰記", category: "ops", tag: "營運/社群", desc: "版本活動排程、版本在地化校閱、新聞稿撰寫與維護反饋。" },
-      { title: "三國萌萌打", category: "ops", tag: "營運/社群", desc: "遊戲營運數據追蹤、社群互動規劃與版本 QA 測試。" },
-      { title: "ヴァリアントフォース (聖光之誓)", category: "ops", tag: "市場/日本營運", desc: "負責日本市場之 In-game 活動、後台操作、數據洞察與在地化翻譯。" },
-      { title: "小鳥之翼：揮桿吧！高球少女！(營運期)", category: "ops", tag: "營運/社群", desc: "監修反饋溝通、營運活動設計與玩家社群即時互動。" },
-      { title: "劇場版「魔法少女まどか☆マギカ [新編] 叛逆の物語」", category: "art", tag: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。" },
-      { title: "劇場版「そらのおとしものFinal 永遠の私の鳥籠」", category: "art", tag: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。" },
-      { title: "劇場版「K MISSING KINGS」", category: "art", tag: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。" },
-      { title: "劇場版「ゆうとくんがいく」", category: "art", tag: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。" },
-      { title: "TVアニメ「ノーゲーム・ノーライフ」", category: "art", tag: "TV動畫", desc: "參與場景背景美術繪製與世界觀呈現。" },
-      { title: "TVアニメ「ニセコイ (偽戀)」", category: "art", tag: "TV動畫", desc: "參與背景美術繪製。" },
-      { title: "TVアニメ「Fate/kaleid liner プリズマ☆イリヤ」系列", category: "art", tag: "TV動畫", desc: "參與第一季及 2wei! 之背景美術製作。" },
-      { title: "TVアニメ「世界でいちばん強くなりたい！」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「波打際のむろみさん」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「神々の惡戯」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「DOG DAYS''」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「ガイストクラッシャー」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「ガリレイドンナ」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「コッペリオン」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「断裁分離のクライムエッジ」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「魔界王子」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「ノブナガン」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「ドラゴンコレクション」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「ベイウォーリアーズ」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "TVアニメ「ムシブギョー」", category: "art", tag: "TV動畫", desc: "參與背景美術製作。" },
-      { title: "OVA「るろうに剣心」", category: "art", tag: "OVA", desc: "參與背景美術製作。" },
-      { title: "OVA「ふたりエッチ」", category: "art", tag: "OVA", desc: "參與背景美術製作。" },
-      { title: "OVA「ハイブリッド・チャイルド」", category: "art", tag: "OVA", desc: "參與背景美術製作。" },
-      { title: "OVA「ユキカゼ」", category: "art", tag: "OVA", desc: "參與背景美術製作。" },
-      { title: "PSVita「俺の屍を越えてゆけ２」", category: "art", tag: "主機遊戲", desc: "參與遊戲內場景背景美術繪製。" },
-      { title: "ソーシャルゲーム「アイドルマスター ミリオンライブ！」", category: "art", tag: "遊戲美術", desc: "參與卡片與場景背景美術設計。" }
+      { title: "Steam / PS4 / PS5 / NS「百劍討妖傳綺譚」", titleJa: "Steam / PS4 / PS5 / NS「百剣討妖伝綺譚」", category: "dev", tag: "Console/PC", tagJa: "Console/PC", desc: "擔任遊戲設計師，推動規格迭代加速 UI 與功能落地，使遊戲順利發布。", descJa: "ゲームデザイナーとして仕様の反復改善を主導し、UIおよび機能実装を加速させてリリースを実現。" },
+      { title: "PSVita「To LOVEる-とらぶる- ダークネス トゥループリンセス」", titleJa: "PSVita「To LOVEる-とらぶる- ダークネス トゥループリンセス」", category: "dev", tag: "PSVita", tagJa: "PSVita", desc: "擔任專案經理，全程對接日本 Zerodiv 團隊，由 Prototype 到 Master up。", descJa: "プロジェクトマネージャーとして日本のZerodivチームと連携し、プロトタイプからマスターアップまで全工程を担当。" },
+      { title: "手機遊戲「小鳥之翼：揮桿吧！高球少女！」", titleJa: "モバイルゲーム「BIRDIE WING -Golf Girls' Story-」", category: "dev", tag: "Mobile", tagJa: "Mobile", desc: "萬代南夢宮 IP 授權手遊，擔任主企劃主導規格設計與完整研發上線。", descJa: "バンダイナムコIPライセンス作品にてリードプランナーを担当し、仕様設計からリリースまで開発を主導。" },
+      { title: "網頁遊戲「スケ雀刑事」", titleJa: "ブラウザゲーム「スケ雀刑事」", category: "dev", tag: "Web/Mobile", tagJa: "Web/Mobile", desc: "與日本 Hot&Cool 共同開發之戰鬥麻將遊戲，參與規格確認與專案收尾。", descJa: "日本のHot&Cool社と共同開発したバトル麻雀ゲーム。仕様確認およびプロジェクトのクロージングを担当。" },
+      { title: "妖怪手錶噗尼噗尼", titleJa: "妖怪ウォッチ ぷにぷに", category: "ops", tag: "營運/社群", tagJa: "運営／SNS", desc: "原廠溝通、遊戲活動安排、在地化翻譯、新聞稿發布與數據分析。", descJa: "版元との折衝、ゲーム内イベント企画、ローカライズ翻訳、プレスリリース配信、データ分析。" },
+      { title: "#COMPASS-戰鬥神意解析系統-", titleJa: "#COMPASS 戦闘摂理解析システム", category: "ops", tag: "營運/社群", tagJa: "運営／SNS", desc: "社群粉絲團運營、遊戲測試、在地化溝通與玩家社群管理。", descJa: "公式SNSコミュニティ運営、QAテスト、ローカライズ折衝およびプレイヤーコミュニティ管理。" },
+      { title: "克魯賽德戰記", titleJa: "クルセイダークエスト（Crusaders Quest）", category: "ops", tag: "營運/社群", tagJa: "運営／SNS", desc: "版本活動排程、版本在地化校閱、新聞稿撰寫與維護反饋。", descJa: "アップデートイベント編成、ローカライズ校正、プレスリリース執筆、メンテナンス後のユーザー反応対応。" },
+      { title: "三國萌萌打", titleJa: "三国萌萌打（三國志スマホゲーム）", category: "ops", tag: "營運/社群", tagJa: "運営／SNS", desc: "遊戲營運數據追蹤、社群互動規劃與版本 QA 測試。", descJa: "ゲーム運営データのトラッキング、SNS施策企画、バージョンQAテスト。" },
+      { title: "ヴァリアントフォース (聖光之誓)", titleJa: "ヴァリアントフォース（Valiant Force）", category: "ops", tag: "市場/日本營運", tagJa: "日本市場運営", desc: "負責日本市場之 In-game 活動、後台操作、數據洞察與在地化翻譯。", descJa: "日本市場向けゲーム内イベント企画、管理ツール運用、データ分析、ローカライズ翻訳を担当。" },
+      { title: "小鳥之翼：揮桿吧！高球少女！(營運期)", titleJa: "BIRDIE WING -Golf Girls' Story-（運営期）", category: "ops", tag: "營運/社群", tagJa: "運営／SNS", desc: "監修反饋溝通、營運活動設計與玩家社群即時互動。", descJa: "版元監修フィードバックの調整、運営イベント設計、プレイヤーコミュニティ対応。" },
+      { title: "劇場版「魔法少女まどか☆マギカ [新編] 叛逆の物語」", titleJa: "劇場版「魔法少女まどか☆マギカ [新編] 叛逆の物語」", category: "art", tag: "劇場版", tagJa: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。", descJa: "有限会社スタジオちゅーりっぷ在籍時に背景美術制作を担当。" },
+      { title: "劇場版「そらのおとしものFinal 永遠の私の鳥籠」", titleJa: "劇場版「そらのおとしものFinal 永遠の私の鳥籠」", category: "art", tag: "劇場版", tagJa: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。", descJa: "有限会社スタジオちゅーりっぷ在籍時に背景美術制作を担当。" },
+      { title: "劇場版「K MISSING KINGS」", titleJa: "劇場版「K MISSING KINGS」", category: "art", tag: "劇場版", tagJa: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。", descJa: "有限会社スタジオちゅーりっぷ在籍時に背景美術制作を担当。" },
+      { title: "劇場版「ゆうとくんがいく」", titleJa: "劇場版「ゆうとくんがいく」", category: "art", tag: "劇場版", tagJa: "劇場版", desc: "有限会社スタジオちゅーりっぷ任職期間參與背景美術製作。", descJa: "有限会社スタジオちゅーりっぷ在籍時に背景美術制作を担当。" },
+      { title: "TVアニメ「ノーゲーム・ノーライフ」", titleJa: "TVアニメ「ノーゲーム・ノーライフ」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與場景背景美術繪製與世界觀呈現。", descJa: "シーンの背景美術描画および世界観の表現を担当。" },
+      { title: "TVアニメ「ニセコイ (偽戀)」", titleJa: "TVアニメ「ニセコイ」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術繪製。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「Fate/kaleid liner プリズマ☆イリヤ」系列", titleJa: "TVアニメ「Fate/kaleid liner プリズマ☆イリヤ」シリーズ", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與第一季及 2wei! 之背景美術製作。", descJa: "第1期および2wei!の背景美術制作を担当。" },
+      { title: "TVアニメ「世界でいちばん強くなりたい！」", titleJa: "TVアニメ「世界でいちばん強くなりたい！」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「波打際のむろみさん」", titleJa: "TVアニメ「波打際のむろみさん」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「神々の惡戯」", titleJa: "TVアニメ「神々の悪戯」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「DOG DAYS''」", titleJa: "TVアニメ「DOG DAYS''」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「ガイストクラッシャー」", titleJa: "TVアニメ「ガイストクラッシャー」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「ガリレイドンナ」", titleJa: "TVアニメ「ガリレイドンナ」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「コッペリオン」", titleJa: "TVアニメ「コッペリオン」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「断裁分離のクライムエッジ」", titleJa: "TVアニメ「断裁分離のクライムエッジ」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「魔界王子」", titleJa: "TVアニメ「魔界王子」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「ノブナガン」", titleJa: "TVアニメ「ノブナガン」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「ドラゴンコレクション」", titleJa: "TVアニメ「ドラゴンコレクション」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「ベイウォーリアーズ」", titleJa: "TVアニメ「ベイウォーリアーズ」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "TVアニメ「ムシブギョー」", titleJa: "TVアニメ「ムシブギョー」", category: "art", tag: "TV動畫", tagJa: "TVアニメ", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "OVA「るろうに剣心」", titleJa: "OVA「るろうに剣心」", category: "art", tag: "OVA", tagJa: "OVA", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "OVA「ふたりエッチ」", titleJa: "OVA「ふたりエッチ」", category: "art", tag: "OVA", tagJa: "OVA", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "OVA「ハイブリッド・チャイルド」", titleJa: "OVA「ハイブリッド・チャイルド」", category: "art", tag: "OVA", tagJa: "OVA", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "OVA「ユキカゼ」", titleJa: "OVA「ユキカゼ」", category: "art", tag: "OVA", tagJa: "OVA", desc: "參與背景美術製作。", descJa: "背景美術制作を担当。" },
+      { title: "PSVita「俺の屍を越えてゆけ２」", titleJa: "PSVita「俺の屍を越えてゆけ２」", category: "art", tag: "主機遊戲", tagJa: "コンソール", desc: "參與遊戲內場景背景美術繪製。", descJa: "ゲーム内シーンの背景美術制作を担当。" },
+      { title: "ソーシャルゲーム「アイドルマスター ミリオンライブ！」", titleJa: "ソーシャルゲーム「アイドルマスター ミリオンライブ！」", category: "art", tag: "遊戲美術", tagJa: "ゲーム美術", desc: "參與卡片與場景背景美術設計。", descJa: "カードおよびシーン背景美術の制作を担当。" }
     ];
 
     const WORKS_COLLAPSED_LIMIT = 9;
@@ -1316,10 +1769,12 @@
       const toggleWrap = document.getElementById('works-toggle-wrap');
       const toggleText = document.getElementById('works-toggle-text');
       const toggleIcon = document.getElementById('works-toggle-icon');
+      const t = uiI18n[currentLang];
+      const isJa = currentLang === 'ja';
       container.innerHTML = '';
 
       if (data.length === 0) {
-        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400">查無相關作品，請嘗試其他關鍵字。</div>`;
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400">${t.worksEmpty}</div>`;
         if (toggleWrap) toggleWrap.style.display = 'none';
         return;
       }
@@ -1333,15 +1788,19 @@
         if (item.category === 'ops') tagColor = 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400';
         if (item.category === 'art') tagColor = 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400';
 
+        const displayTag = isJa ? (item.tagJa || item.tag) : item.tag;
+        const displayTitle = isJa ? (item.titleJa || item.title) : item.title;
+        const displayDesc = isJa ? (item.descJa || item.desc) : item.desc;
+
         const card = document.createElement('div');
         card.className = "p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:shadow-md transition-shadow";
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-md ${tagColor}">${item.tag}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md ${tagColor}">${displayTag}</span>
             </div>
-            <h4 class="font-bold text-slate-900 dark:text-white text-base leading-snug">${item.title}</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${item.desc}</p>
+            <h4 class="font-bold text-slate-900 dark:text-white text-base leading-snug">${displayTitle}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">${displayDesc}</p>
           </div>
         `;
         container.appendChild(card);
@@ -1351,10 +1810,10 @@
         if (canCollapse) {
           toggleWrap.style.display = 'flex';
           if (isWorksExpanded) {
-            toggleText.textContent = '收合部分參與作品';
+            toggleText.textContent = t.worksCollapse;
             toggleIcon.className = 'fa-solid fa-chevron-up text-[11px]';
           } else {
-            toggleText.textContent = `展開全部參與作品（還有 ${data.length - WORKS_COLLAPSED_LIMIT} 項）`;
+            toggleText.textContent = t.worksExpand(data.length - WORKS_COLLAPSED_LIMIT);
             toggleIcon.className = 'fa-solid fa-chevron-down text-[11px]';
           }
         } else {
@@ -1377,7 +1836,8 @@
       const query = searchInput.value.toLowerCase().trim();
       const filtered = worksData.filter(item => {
         const matchCategory = activeCategory === 'all' || item.category === activeCategory;
-        const matchSearch = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        const haystack = [item.title, item.desc, item.titleJa || '', item.descJa || ''].join(' ').toLowerCase();
+        const matchSearch = haystack.includes(query);
         return matchCategory && matchSearch;
       });
       renderWorks(filtered, query.length > 0);
@@ -1406,15 +1866,16 @@
     let isPlaying = false;
 
     bgmToggleBtn.addEventListener('click', () => {
+      const t = uiI18n[currentLang];
       if (!isPlaying) {
         bgmPlayer.play().then(() => {
           isPlaying = true;
           bgmIcon.className = "fa-solid fa-volume-high text-indigo-500";
           bgmWave.classList.remove('hidden');
           bgmWave.classList.add('flex');
-          showToast("背景音樂播放中 🎵", "success");
+          showToast(t.bgmPlaying, "success");
         }).catch(() => {
-          showToast("瀏覽器限制自動播放，請再點一次", "info");
+          showToast(t.bgmBlocked, "info");
         });
       } else {
         bgmPlayer.pause();
@@ -1422,7 +1883,7 @@
         bgmIcon.className = "fa-solid fa-music";
         bgmWave.classList.add('hidden');
         bgmWave.classList.remove('flex');
-        showToast("背景音樂已暫停", "info");
+        showToast(t.bgmPaused, "info");
       }
     });
 
@@ -1495,7 +1956,8 @@
 
     contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
-      btnText.innerText = "傳送中...";
+      const t = uiI18n[currentLang];
+      btnText.innerText = t.formSending;
       btnSpinner.classList.remove('hidden');
       submitBtn.disabled = true;
 
@@ -1512,13 +1974,13 @@
           body: urlParams.toString()
         });
 
-        showToast("資料已成功送出！感謝您的聯絡！", "success");
+        showToast(uiI18n[currentLang].formSuccess, "success");
         contactForm.reset();
         closeContactModal();
       } catch (err) {
-        showToast("送出失敗，請直接來信洽詢", "info");
+        showToast(uiI18n[currentLang].formError, "info");
       } finally {
-        btnText.innerText = "確認送出表單";
+        btnText.innerText = uiI18n[currentLang].formSubmit;
         btnSpinner.classList.add('hidden');
         submitBtn.disabled = false;
       }
@@ -1534,10 +1996,12 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // 初始化渲染
+    // 初始化渲染與語系恢復
     document.addEventListener('DOMContentLoaded', () => {
-      renderProjectCards();
-      renderWorks(worksData, false);
+      captureZhSnapshot();
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = urlLang || localStorage.getItem('lang') || 'zh';
+      applyLanguage(savedLang === 'ja' ? 'ja' : 'zh', false);
     });
   </script>
 </body>
