@@ -1855,11 +1855,14 @@
     const bgmToggleBtn = document.getElementById('bgm-toggle-btn');
     const bgmIcon = document.getElementById('bgm-icon');
     const bgmWave = document.getElementById('bgm-wave');
+    const DEFAULT_BGM_VOLUME = 0.5;
+    bgmPlayer.volume = DEFAULT_BGM_VOLUME;
     let isPlaying = false;
 
     bgmToggleBtn.addEventListener('click', () => {
       const t = uiI18n[currentLang];
       if (!isPlaying) {
+        bgmPlayer.volume = DEFAULT_BGM_VOLUME;
         bgmPlayer.play().then(() => {
           isPlaying = true;
           bgmIcon.className = "fa-solid fa-volume-high text-indigo-500";
