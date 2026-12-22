@@ -1,6 +1,6 @@
 # 鄧棋耀 (Cassell Teng) - 個人作品集 Portfolio
 
-> 具備 10 年以上動漫與遊戲跨界歷練，全程參與 PSVita《出包王女-真實公主》對日開發與規格推進；精通日文商務溝通 (JLPT N1)、背景美術繪圖與 Unity 專案管理。目前深造 AI 專案管理與前端技術，專精運用大型語言模型輔助專案落地。
+> 具備 10 年以上動漫與遊戲跨界歷練，全程參與 PSVita《出包王女-真實公主》對日開發與規格推進；精通日文商務溝通 (JLPT N1)、設計監修與視覺品質把關與 Unity 專案管理。目前深造 AI 專案管理與前端技術，專精運用大型語言模型輔助專案落地。
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **整合式個人主頁入口**：進入根目錄 `index.html` 即直接呈現完整「關於我」主頁，整合樹狀工作經歷時間軸、重點代表作、專業核心職能、常見問題、背景音樂切換與線上聯絡表單。
 - **個人專題與獨立開發專區**：獨立展示緯育個人專題《揪一下 | 線上即時聚會協調》（[https://squad-up-tw.vercel.app/](https://squad-up-tw.vercel.app/)）與個人開發像素風彈珠台 Boss 戰小遊戲《星落彈珠團》（[https://yachiyao.github.io/StarFlipper/](https://yachiyao.github.io/StarFlipper/)）。
-- **精選課堂網頁作品目錄**：收錄 9 款純前端課堂網頁實作（HTML5 / Tailwind CSS / Vanilla JS），支援分類篩選與預設摺疊／展開瀏覽，免建置即開即用。
+- **精選課堂網頁作品目錄**：收錄 8 款純前端課堂網頁實作（HTML5 / Tailwind CSS / Vanilla JS），支援分類篩選與預設摺疊／展開瀏覽，免建置即開即用。
 - **完整參與作品與專案庫**：收錄遊戲開發、遊戲營運／社群與日本動畫背景美術共 36 項參與紀錄，支援關鍵字搜尋、分類篩選與摺疊／展開瀏覽。
 - **高隱私與安全演算法**：包含純瀏覽器端運算之《企業資料去識別化》工具，資料 100% 不上傳伺服器。
 
@@ -39,7 +39,7 @@ PORTFOLIO/
 └── web/
     ├── about me/               # 舊版個人介紹路徑（自動導向根目錄 index.html）
     │   └── index.html
-    └── tibame/                 # 緯育職訓課堂實作檔案（首頁精選收錄 9 款展示）
+    └── tibame/                 # 緯育職訓課堂實作檔案（首頁精選收錄 8 款展示）
         ├── blood-pressure-tracker.html                     # 血壓健康紀錄管家 (Chart.js / LocalStorage)
         ├── water-tracker.html                              # 每日喝水日記與統計 (CSS Animation / Web Storage)
         ├── boss-yang-beverage-shop.html                    # 楊老大飲料線上點餐 (Google Apps Script / LINE URL Scheme)
@@ -51,7 +51,6 @@ PORTFOLIO/
         ├── local-pii-pseudonymization-gemini.html          # 本地端個資假名化工具（備存）
         ├── pii-pseudonymization-claude-sonnet.html         # 個資假名化工具（備存）
         ├── tarot-divination-gpt-plus.html                  # 月隱塔羅 (Tarot API / 78 張牌義庫)
-        ├── tarot-divination-gemini.html                    # 星語萌寵可愛星座運勢 (Free Horoscope API)
         └── tarot-divination-claude-free.html               # 塔羅牌占卜（備存）
 ```
 
@@ -63,7 +62,7 @@ PORTFOLIO/
 | :--- | :--- | :--- |
 | **前端框架與樣式** | Tailwind CSS, FontAwesome, Lucide Icons | 現代化響應式 UI、卡片式佈局與深淺色主題 |
 | **圖表與遊戲引擎** | Chart.js, 原生 SVG 向量引擎, HTML5 Canvas | 血壓趨勢圖、現金流瀑布圖與像素風彈珠台 120Hz 物理遊戲 |
-| **第三方開放 API** | Open-Meteo API, Tarot API, Free Horoscope API | 即時氣象觀測、78 張塔羅牌庫抽取、每週星座運勢資料串接 |
+| **第三方開放 API** | Open-Meteo API, Tarot API | 即時氣象觀測、78 張塔羅牌庫抽取 |
 | **自動化與雲端** | Google Apps Script, Google Sheets CSV, LINE URL Scheme | 飲料線上訂單轉發、試算表即時名冊同步、LINE 訊息轉送與聯絡表單 |
 | **資料處理與隱私** | HTML5 File API, RegExp Engine, Web Audio API | 報表解析、企業機密欄位掩碼去識別化與遊戲合成音效 |
 
@@ -86,6 +85,11 @@ PORTFOLIO/
 ---
 
 ## 版本紀錄 (Changelog)
+
+### v0.2.5 (2026-12-22)
+- **調整**：對齊「台日 IP 授權與商務開發｜跨國產品／AI 專案經理」定位，修正繁中／日文版個人簡介、跨領域核心職能、常見問題、聯絡表單提示與 SEO 關鍵字中易誤判為純繪圖或純口譯／翻譯的字眼。
+- **調整**：移除作品目錄中的《星語萌寵 ✦ 一週星座運勢》卡片與 `web/tibame/tarot-divination-gemini.html`，同步更新繁中／日文作品數量（9 款 → 8 款）與展開按鈕計數。
+- **調整**：於【工作經歷】與【學歷】區塊以註解隱藏早期無關經歷（台大醫院教授助理）與高中學歷（復興高中），同步更新時間區間並將學歷網格調整為雙欄對稱排版。
 
 ### v0.2.4 (2026-12-12)
 - **新增**：新增網站 Favicon 與書籤／主畫面圖示（`favicon.ico`、`favicon-16x16.png`、`favicon-32x32.png`、`apple-touch-icon.png`），於首頁及舊版個人頁跳轉頁以相對路徑引入，支援瀏覽器分頁與加入書籤顯示圖示。
