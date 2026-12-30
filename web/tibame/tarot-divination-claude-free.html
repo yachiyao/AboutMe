@@ -9,8 +9,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102a;--fg:#ece6f7;--mut:#a79cc2;--card:#201a3d;--ac:#c9a7ff;--line:#3a3166;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#14102a;--fg:#ece6f7;--mut:#a79cc2;--card:#201a3d;--ac:#c9a7ff;--line:#3a3166;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.8}
-main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:"Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;line-height:1.8}
+main{width:100%;flex:1;max-width:860px;margin:0 auto;padding:24px 16px 40px}
 h1{text-align:center;letter-spacing:.3em;margin:8px 0}
 .sub{text-align:center;color:var(--mut);margin:0 0 20px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
@@ -30,6 +30,7 @@ button.on,button.go{background:var(--ac);color:var(--bg)}
 .read p{margin:6px 0}
 .sum{border-left:4px solid var(--ac);padding-left:14px}
 .hint{text-align:center;color:var(--mut)}
+footer{max-width:860px;width:100%;margin:0 auto;padding:18px 16px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -44,6 +45,7 @@ button.on,button.go{background:var(--ac);color:var(--bg)}
 <div class="ctl"><button class="go" id="draw">洗牌並抽牌</button></div>
 <div id="out"></div>
 </main>
+<footer>© 2026 Cassell Teng. All rights reserved.</footer>
 <script>
 const D=`愚者|The Fool|🌱|新開始・自由・冒險|你正站在人生的新起點，帶著純粹的信任踏出第一步。放下過度計畫，勇敢嘗試將帶來意外的收穫。|衝動輕率，或遲遲不敢出發。行動前先確認風險，別讓天真變成魯莽。
 魔術師|The Magician|🪄|創造・行動・資源|你手上已具備所需的資源與能力，現在正是把想法落實的時機。專注目標，主動出擊。|能力未被善用，或出現操弄、虛張聲勢。回頭檢視初衷，避免分心。

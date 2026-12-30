@@ -8,7 +8,7 @@
 
 - **整合式個人主頁入口**：進入根目錄 `index.html` 即直接呈現完整「關於我」主頁，整合樹狀工作經歷時間軸、重點代表作、專業核心職能、常見問題、背景音樂切換與線上聯絡表單。
 - **個人專題與獨立開發專區**：獨立展示緯育個人專題《揪一下 | 線上即時聚會協調》（[https://squad-up-tw.vercel.app/](https://squad-up-tw.vercel.app/)）與個人開發像素風彈珠台 Boss 戰小遊戲《星落彈珠團》（[https://yachiyao.github.io/StarFlipper/](https://yachiyao.github.io/StarFlipper/)）。
-- **精選課堂網頁作品目錄**：收錄 9 款純前端課堂網頁實作（HTML5 / Tailwind CSS / Vanilla JS），支援分類篩選與預設摺疊／展開瀏覽，免建置即開即用。
+- **精選課堂網頁作品目錄**：收錄 8 款純前端課堂網頁實作（HTML5 / Tailwind CSS / Vanilla JS），支援分類篩選與預設摺疊／展開瀏覽，免建置即開即用。
 - **完整參與作品與專案庫**：收錄遊戲開發、遊戲營運／社群與日本動畫背景美術共 36 項參與紀錄，支援關鍵字搜尋、分類篩選與摺疊／展開瀏覽。
 - **高隱私與安全演算法**：包含純瀏覽器端運算之《企業資料去識別化》工具，資料 100% 不上傳伺服器。
 
@@ -39,7 +39,7 @@ PORTFOLIO/
 └── web/
     ├── about me/               # 舊版個人介紹路徑（自動導向根目錄 index.html）
     │   └── index.html
-    └── tibame/                 # 緯育職訓課堂實作檔案（首頁精選收錄 9 款展示）
+    └── tibame/                 # 緯育職訓課堂實作檔案（首頁精選收錄 8 款展示）
         ├── blood-pressure-tracker.html                     # 血壓健康紀錄管家 (Chart.js / LocalStorage)
         ├── water-tracker.html                              # 每日喝水日記與統計 (CSS Animation / Web Storage)
         ├── boss-yang-beverage-shop.html                    # 楊老大飲料線上點餐 (Google Apps Script / LINE URL Scheme)
@@ -51,7 +51,7 @@ PORTFOLIO/
         ├── local-pii-pseudonymization-gemini.html          # 本地端個資假名化工具（備存）
         ├── pii-pseudonymization-claude-sonnet.html         # 個資假名化工具（備存）
         ├── tarot-divination-gpt-plus.html                  # 月隱塔羅 (Tarot API / 78 張牌義庫)
-        ├── tarot-divination-gemini.html                    # 星語萌寵可愛星座運勢 (Free Horoscope API)
+        ├── tarot-divination-gemini.html                    # 星語萌寵可愛星座運勢（備存）
         └── tarot-divination-claude-free.html               # 塔羅牌占卜（備存）
 ```
 
@@ -86,6 +86,10 @@ PORTFOLIO/
 ---
 
 ## 版本紀錄 (Changelog)
+
+### v0.2.5 (2026-12-30)
+- **調整**：移除首頁作品目錄中的「星語萌寵 ✦ 一週星座運勢」卡片與對應日文翻譯鍵值，並同步更新作品收錄數量顯示（9 款改為 8 款）。
+- **調整**：移除 `web/tibame/` 課堂作品網頁中的「Builded by Cassell」字樣，並於所有課堂作品網頁頁尾統一加入「© 2026 Cassell Teng. All rights reserved.」版權宣告。
 
 ### v0.2.4 (2026-12-12)
 - **新增**：新增網站 Favicon 與書籤／主畫面圖示（`favicon.ico`、`favicon-16x16.png`、`favicon-32x32.png`、`apple-touch-icon.png`），於首頁及舊版個人頁跳轉頁以相對路徑引入，支援瀏覽器分頁與加入書籤顯示圖示。

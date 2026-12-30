@@ -625,13 +625,13 @@
             緯育職訓課堂實作
           </p>
           <p data-i18n="proj.subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
-            共收錄 9 款課堂網頁作品，每款皆具備獨立互動體驗與完整功能
+            共收錄 8 款課堂網頁作品，每款皆具備獨立互動體驗與完整功能
           </p>
         </div>
 
         <!-- 標籤快速篩選 (手機可橫向滑動) -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-          <button onclick="filterCategory('all')" data-i18n="proj.catAll" class="cat-btn active whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all" data-cat="all">全部 (9)</button>
+          <button onclick="filterCategory('all')" data-i18n="proj.catAll" class="cat-btn active whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all" data-cat="all">全部 (8)</button>
           <button onclick="filterCategory('security')" data-i18n="proj.catSecurity" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="security">資安與去識別化</button>
           <button onclick="filterCategory('health')" data-i18n="proj.catHealth" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="health">健康與生活</button>
           <button onclick="filterCategory('finance')" data-i18n="proj.catFinance" class="cat-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 transition-all" data-cat="finance">金融與即時天氣</button>
@@ -930,48 +930,12 @@
           </div>
         </article>
 
-        <!-- 卡片 9: 星語萌寵可愛星座運勢 -->
-        <article class="project-card card-hover flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden" data-category="divination">
-          <div class="h-28 bg-gradient-to-br from-pink-400 via-rose-400 to-amber-300 p-4 flex items-center justify-between text-white relative">
-            <div>
-              <span data-i18n="proj.c9.badge" class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20 backdrop-blur-sm mb-1">可愛風運勢</span>
-              <h4 data-i18n="proj.c9.title" class="text-base font-extrabold leading-tight">星語萌寵 ✦ 一週星座運勢</h4>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shadow-inner">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <p data-i18n="proj.c9.desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-                日系圓潤可愛萌寵風格視覺，串接國際星座運勢 API，提供十二星座本週運勢解析、幸運色、幸運數字與心靈治癒系建議。
-              </p>
-              <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
-                <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span data-i18n-html="label.apiSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-plug text-[10px] text-indigo-500"></i> 使用 API：</span>
-                  <span class="text-slate-600 dark:text-slate-300">Free Horoscope API (REST Fetch)</span>
-                </div>
-                <div class="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
-                  <span data-i18n-html="label.useCaseSm" class="font-bold text-slate-700 dark:text-slate-200 shrink-0"><i class="fa-solid fa-bullseye text-[10px] text-emerald-500"></i> 應用場景：</span>
-                  <span data-i18n="proj.c9.use" class="text-slate-600 dark:text-slate-300">社群每日話題分享、每週好運指南、解壓放鬆</span>
-                </div>
-              </div>
-            </div>
-            <div class="pt-4 mt-2">
-              <a href="web/tibame/tarot-divination-gemini.html" target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-700 transition-colors shadow-sm active:scale-98">
-                <span data-i18n="proj.open">打開作品</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </div>
-          </div>
-        </article>
-
       </div>
 
       <!-- 作品目錄展開/收合按鈕 -->
       <div id="projects-toggle-wrap" class="mt-6 flex justify-center">
         <button id="projects-toggle-btn" type="button" onclick="toggleProjectsExpand()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 border border-indigo-200 dark:border-indigo-800/70 shadow-sm active:scale-95 transition-all">
-          <span id="projects-toggle-text">展開更多網頁作品（還有 6 款）</span>
+          <span id="projects-toggle-text">展開更多網頁作品（還有 5 款）</span>
           <i id="projects-toggle-icon" class="fa-solid fa-chevron-down text-[11px]"></i>
         </button>
       </div>
@@ -1339,8 +1303,8 @@
 
       "proj.title": "制作実績一覧",
       "proj.tag": "職業訓練コース課題制作",
-      "proj.subtitle": "インタラクティブな機能を備えた授業制作Webアプリ 全9作品を収録",
-      "proj.catAll": "すべて (9)",
+      "proj.subtitle": "インタラクティブな機能を備えた授業制作Webアプリ 全8作品を収録",
+      "proj.catAll": "すべて (8)",
       "proj.catSecurity": "セキュリティ・匿名化",
       "proj.catHealth": "ヘルスケア・生活",
       "proj.catFinance": "金融・天気",
@@ -1386,11 +1350,6 @@
       "proj.c8.title": "月隠タロット（Moonveil Tarot）",
       "proj.c8.desc": "78枚のウェイト版タロットカードによるランダムドローと正逆位置判定に対応。Tarot API と詳細な解説データを連携し、心やキャリアの指針を占うラグジュアリーなWeb体験。",
       "proj.c8.use": "恋愛・キャリアの意思決定ヒント、心理投影・リフレッシュ占い",
-
-      "proj.c9.badge": "かわいい星占い",
-      "proj.c9.title": "星語ペット ✦ 週間星座占い",
-      "proj.c9.desc": "日本のゆめかわ・ゆるキャラ風のビジュアルで、海外の星座占いAPIと連携。12星座の今週の運勢、ラッキーカラー、ラッキーナンバー、癒やしのアドバイスを提供。",
-      "proj.c9.use": "SNSでの毎日の話題シェア、週間開運ガイド、リラックス",
 
       "mile.title": "主要プロジェクト実績・代表作",
       "mile.subtitle": "日本側との円滑な折衝、技術仕様の品質管理、アジャイルな推進力を結集した実戦プロジェクト。",
